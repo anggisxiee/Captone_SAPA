@@ -34,7 +34,7 @@
 {{-- Notifikasi sukses sudah ditampilkan oleh layout. --}}
 
 @if ($errors->any())
-    <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+    <div class="mb-3 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
         @foreach ($errors->all() as $error)
             <div>{{ $error }}</div>
         @endforeach
@@ -115,20 +115,20 @@
     {{-- KOLOM 1: DAFTAR PERCAKAPAN --}}
     <div class="card p-0 overflow-y-auto min-w-0">
 
-        <div class="flex gap-3 px-3 py-2.5 text-[11px] border-b border-slate-100 whitespace-nowrap">
+        <div class="flex gap-3 px-3 py-2.5 text-xs border-b border-slate-100 whitespace-nowrap">
 
             <button @click="tab='semua'"
-                :class="tab==='semua' ? 'text-teal-700 font-medium' : 'text-slate-500'">
+                :class="tab==='semua' ? 'text-brand-700 font-medium' : 'text-slate-500'">
                 Semua
             </button>
 
             <button @click="tab='belum'"
-                :class="tab==='belum' ? 'text-teal-700 font-medium' : 'text-slate-500'">
+                :class="tab==='belum' ? 'text-brand-700 font-medium' : 'text-slate-500'">
                 Belum dibalas (<span x-text="jumlahBelum"></span>)
             </button>
 
             <button @click="tab='ai'"
-                :class="tab==='ai' ? 'text-teal-700 font-medium' : 'text-slate-500'">
+                :class="tab==='ai' ? 'text-brand-700 font-medium' : 'text-slate-500'">
                 Ditangani AI
             </button>
 
@@ -142,27 +142,27 @@
                         || (tab === 'belum' && chat.belumDibalas)
                         || (tab === 'ai' && chat.statusAsli === 'Ditangani AI'))"
                 @click="pilihChat(chat)"
-                :class="selectedChat && selectedChat.id === chat.id ? 'bg-teal-50/60' : 'hover:bg-slate-50'"
+                :class="selectedChat && selectedChat.id === chat.id ? 'bg-brand-100/60' : 'hover:bg-slate-50'"
                 class="px-3 py-2.5 border-b border-slate-100 cursor-pointer"
             >
 
                 <div class="flex justify-between items-center gap-2">
                     <span class="font-medium text-xs truncate" x-text="chat.nama"></span>
-                    <span class="text-[10px] text-slate-400 shrink-0" x-text="chat.jam"></span>
+                    <span class="text-2xs text-slate-400 shrink-0" x-text="chat.jam"></span>
                 </div>
 
-                <div class="text-[11px] text-slate-500 truncate mt-1" x-text="chat.cuplikan"></div>
+                <div class="text-xs text-slate-500 truncate mt-1" x-text="chat.cuplikan"></div>
 
                 <div class="mt-1.5 flex gap-1 flex-wrap">
-                    <span class="badge text-[10px]" :class="chat.warna" x-text="chat.nomor"></span>
-                    <span class="badge text-[10px]" :class="chat.warna" x-text="chat.status"></span>
+                    <span class="badge text-2xs" :class="chat.warna" x-text="chat.nomor"></span>
+                    <span class="badge text-2xs" :class="chat.warna" x-text="chat.status"></span>
                 </div>
 
             </div>
 
         </template>
 
-        <div x-show="daftar.length === 0" class="p-4 text-center text-[11px] text-slate-400">
+        <div x-show="daftar.length === 0" class="p-4 text-center text-xs text-slate-400">
                 Belum ada percakapan yang dapat diakses.
             </div>
 
@@ -182,7 +182,7 @@
                     <div class="min-w-0">
                         <div class="font-semibold text-xs" x-text="selectedChat.nama"></div>
 
-                        <div class="text-[10px] text-slate-400 mt-0.5">
+                        <div class="text-2xs text-slate-400 mt-0.5">
                             <span x-text="selectedChat.telepon"></span>
                             ·
                             <span x-text="selectedChat.nomor"></span>
@@ -196,7 +196,7 @@
                             @method('PATCH')
                             <input type="hidden" name="status" value="Selesai">
                             <button
-                                class="btn btn-outline text-[11px] px-2 py-1.5"
+                                class="btn btn-outline text-xs px-2 py-1.5"
                                 :disabled="selectedChat.statusAsli === 'Selesai'"
                             >
                                 Selesaikan
@@ -212,7 +212,7 @@
                                 :value="selectedChat.statusAsli === 'Ditangani Agen' ? 'Ditangani AI' : 'Ditangani Agen'"
                             >
                             <button
-                                class="btn btn-primary text-[11px] px-2 py-1.5"
+                                class="btn btn-primary text-xs px-2 py-1.5"
                                 x-text="selectedChat.statusAsli === 'Ditangani Agen' ? 'Kembalikan ke AI' : 'Ambil alih'"
                             ></button>
                         </form>
@@ -231,33 +231,33 @@
 
                             {{-- PESAN PELANGGAN --}}
                             <template x-if="pesan.pengirim === 'pelanggan'">
-                                <div class="max-w-[75%] bg-white border border-slate-200 rounded-lg p-2.5">
+                                <div class="max-w-[75%] bg-white rounded-xl p-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
 
                                     <div class="text-xs leading-relaxed" x-text="pesan.isi"></div>
 
-                                    <div class="text-[10px] text-slate-400 mt-1.5" x-text="pesan.jam"></div>
+                                    <div class="text-2xs text-slate-400 mt-1.5" x-text="pesan.jam"></div>
 
                                 </div>
                             </template>
 
                             {{-- BALASAN AI --}}
                             <template x-if="pesan.pengirim === 'ai'">
-                                <div class="max-w-[75%] ml-auto bg-teal-50 border border-teal-100 rounded-lg p-2.5">
+                                <div class="max-w-[75%] ml-auto bg-brand-200 rounded-xl p-2.5">
 
                                     <div class="text-xs leading-relaxed" x-text="pesan.isi"></div>
 
-                                    <div class="text-[10px] text-slate-400 mt-1.5" x-text="pesan.jam + ' · SAPA AI'"></div>
+                                    <div class="text-2xs text-slate-600 mt-1.5" x-text="pesan.jam + ' · SAPA AI'"></div>
 
                                 </div>
                             </template>
 
                             {{-- BALASAN AGEN --}}
                             <template x-if="pesan.pengirim === 'agen'">
-                                <div class="max-w-[75%] ml-auto bg-teal-50 border border-teal-100 rounded-lg p-2.5">
+                                <div class="max-w-[75%] ml-auto bg-brand-200 rounded-xl p-2.5">
 
                                     <div class="text-xs leading-relaxed" x-text="pesan.isi"></div>
 
-                                    <div class="text-[10px] text-slate-400 mt-1.5"
+                                    <div class="text-2xs text-slate-600 mt-1.5"
                                          x-text="pesan.jam + ' · {{ $penggunaLogin->name }}'">
                                     </div>
 
@@ -266,7 +266,7 @@
 
                             {{-- NOTIFIKASI SISTEM --}}
                             <template x-if="pesan.pengirim === 'sistem'">
-                                <div class="rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-[11px] p-2.5"
+                                <div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs p-2.5"
                                      x-text="pesan.isi">
                                 </div>
                             </template>
@@ -317,7 +317,7 @@
 
                     <div
                         x-show="!bolehBalas(selectedChat.nomorId)"
-                        class="text-center text-[11px] text-slate-400 py-2"
+                        class="text-center text-xs text-slate-400 py-2"
                     >
                         Kamu hanya memiliki izin melihat percakapan ini.
                     </div>
@@ -339,7 +339,7 @@
 
 
     {{-- KOLOM 3: KONTEKS PELANGGAN --}}
-    <div class="card p-3 overflow-y-auto min-w-0 space-y-3">
+    <div class="card p-4 overflow-y-auto min-w-0 space-y-3">
 
         <template x-if="selectedChat">
 
@@ -360,7 +360,7 @@
                         ['Tahap prospek', selectedChat.tahap]
                     ]" :key="item[0]">
 
-                        <div class="flex justify-between gap-2 py-1 text-[11px]">
+                        <div class="flex justify-between gap-2 py-1 text-xs">
 
                             <span class="text-slate-500" x-text="item[0]"></span>
 
@@ -374,7 +374,7 @@
 
 
                 {{-- SKOR PRIORITAS --}}
-                <div class="text-[11px] border-t border-slate-100 pt-2.5">
+                <div class="text-xs border-t border-slate-100 pt-2.5">
 
                     <span class="text-slate-500">
                         Skor prioritas:
@@ -401,7 +401,7 @@
                         ['Artikel terkait', selectedChat.artikel]
                     ]" :key="item[0]">
 
-                        <div class="flex justify-between gap-2 py-1 text-[11px]">
+                        <div class="flex justify-between gap-2 py-1 text-xs">
 
                             <span class="text-slate-500" x-text="item[0]"></span>
 
@@ -411,12 +411,12 @@
 
                     </template>
 
-                    <div x-show="selectedChat.saranAi && bolehBalas(selectedChat.nomorId)" class="mt-2 rounded-lg bg-teal-50 border border-teal-100 p-2">
-                        <div class="text-[10px] text-slate-500 mb-1">Saran balasan AI</div>
-                        <div class="text-[11px] leading-relaxed" x-text="selectedChat.saranAi"></div>
+                    <div x-show="selectedChat.saranAi && bolehBalas(selectedChat.nomorId)" class="mt-2 rounded-xl bg-brand-100 border border-brand-200 p-2">
+                        <div class="text-2xs text-slate-500 mb-1">Saran balasan AI</div>
+                        <div class="text-xs leading-relaxed" x-text="selectedChat.saranAi"></div>
                         <button type="button"
                                 @click="$refs.isiBalasan.value = selectedChat.saranAi; $refs.isiBalasan.focus()"
-                                class="btn btn-outline !text-[10px] !px-2 !py-1 mt-2">
+                                class="btn btn-outline mt-2 btn-xs">
                             Gunakan sebagai balasan
                         </button>
                     </div>
@@ -429,7 +429,7 @@
 
         <div
             x-show="!selectedChat"
-            class="text-center text-[11px] text-slate-400 py-4"
+            class="text-center text-xs text-slate-400 py-4"
         >
             Informasi pelanggan akan ditampilkan setelah memilih percakapan.
         </div>
@@ -445,15 +445,15 @@
     x-show="buka" x-cloak
     class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4">
 
-    <div @click.outside="buka = false" class="bg-white rounded-xl p-4 w-full max-w-sm">
+    <div @click.outside="buka = false" class="bg-white rounded-2xl p-4 w-full max-w-sm">
         <h3 class="font-semibold text-sm mb-3">Pesan baru</h3>
 
         <form method="POST" action="{{ route('kotak-masuk.baru') }}" class="space-y-3">
             @csrf
 
             <div>
-                <label class="block text-[10px] text-slate-500 mb-1">Kirim dari nomor</label>
-                <select name="nomor_whatsapp_id" class="field w-full !text-xs" required>
+                <label class="block text-2xs text-slate-500 mb-1">Kirim dari nomor</label>
+                <select name="nomor_whatsapp_id" class="field w-full field-sm" required>
                     @foreach ($nomorWhatsapp->whereIn('id', $nomorBolehBalas) as $nomor)
                         <option value="{{ $nomor->id }}" @selected(old('nomor_whatsapp_id') == $nomor->id)>{{ $nomor->label }}</option>
                     @endforeach
@@ -461,24 +461,24 @@
             </div>
 
             <div>
-                <label class="block text-[10px] text-slate-500 mb-1">Nomor tujuan</label>
+                <label class="block text-2xs text-slate-500 mb-1">Nomor tujuan</label>
                 <input type="text" name="telepon" value="{{ old('telepon') }}" required
-                    placeholder="Contoh: 081234567890" class="field w-full !text-xs">
+                    placeholder="Contoh: 081234567890" class="field w-full field-sm">
             </div>
 
             <div>
-                <label class="block text-[10px] text-slate-500 mb-1">Nama (opsional)</label>
-                <input type="text" name="nama" value="{{ old('nama') }}" class="field w-full !text-xs">
+                <label class="block text-2xs text-slate-500 mb-1">Nama (opsional)</label>
+                <input type="text" name="nama" value="{{ old('nama') }}" class="field w-full field-sm">
             </div>
 
             <div>
-                <label class="block text-[10px] text-slate-500 mb-1">Pesan</label>
-                <textarea name="isi" rows="3" required maxlength="5000" class="field w-full !text-xs">{{ old('isi') }}</textarea>
+                <label class="block text-2xs text-slate-500 mb-1">Pesan</label>
+                <textarea name="isi" rows="3" required maxlength="5000" class="field w-full field-sm">{{ old('isi') }}</textarea>
             </div>
 
             <div class="flex justify-end gap-2">
-                <button type="button" @click="buka = false" class="btn btn-outline !text-[10px] !px-2.5 !py-1">Batal</button>
-                <button type="submit" class="btn btn-primary !text-[10px] !px-2.5 !py-1">Kirim</button>
+                <button type="button" @click="buka = false" class="btn btn-outline btn-xs">Batal</button>
+                <button type="submit" class="btn btn-primary btn-xs">Kirim</button>
             </div>
         </form>
     </div>

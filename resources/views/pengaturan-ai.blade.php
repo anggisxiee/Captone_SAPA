@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Pengaturan AI')
@@ -8,13 +7,13 @@
     <form action="{{ route('pengaturan-ai.reset') }}" method="POST"
           onsubmit="return confirm('Yakin ingin mengembalikan semua pengaturan AI ke bawaan?')">
         @csrf
-        <button type="submit" class="btn btn-outline !text-[10px] !px-3 !py-1.5">
+        <button type="submit" class="btn btn-outline btn-sm">
             Reset ke bawaan
         </button>
     </form>
 
     <button type="submit" form="formPengaturanAI"
-            class="btn btn-primary !text-[10px] !px-3 !py-1.5">
+            class="btn btn-primary btn-sm">
         Simpan pengaturan
     </button>
 @endsection
@@ -22,13 +21,13 @@
 @section('content')
 
 @if (session('peringatan'))
-    <div class="mb-3 rounded-md bg-amber-50 text-amber-700 text-xs p-2.5">
+    <div class="mb-3 rounded-xl bg-amber-50 text-amber-700 text-xs p-2.5">
         {{ session('peringatan') }}
     </div>
 @endif
 
 @if ($errors->any())
-    <div class="mb-3 rounded-md bg-red-50 text-red-700 text-xs p-2.5">
+    <div class="mb-3 rounded-xl bg-red-50 text-red-700 text-xs p-2.5">
         <div class="font-semibold mb-1">Pengaturan gagal disimpan:</div>
         <ul class="list-disc pl-4">
             @foreach ($errors->all() as $error)
@@ -38,7 +37,7 @@
     </div>
 @endif
 
-<div class="grid grid-cols-[minmax(0,1fr)_260px] gap-3 text-xs">
+<div class="grid grid-cols-[minmax(0,1fr)_260px] gap-3 text-sm">
 
     {{-- KOLOM KIRI: PENGATURAN AI --}}
     <form id="formPengaturanAI"
@@ -50,14 +49,14 @@
         @method('PUT')
 
         {{-- Penyedia AI --}}
-        <div class="card !p-3 space-y-2.5">
+        <div class="card !p-4 space-y-2.5">
             <div class="font-semibold text-xs">Penyedia AI</div>
 
             <div class="grid grid-cols-2 gap-x-3 gap-y-2">
 
                 <div>
-                    <label class="label !text-[10px]">Penyedia</label>
-                    <select name="penyedia" class="field !text-[10px] !py-1.5">
+                    <label class="label">Penyedia</label>
+                    <select name="penyedia" class="field field-sm">
                         <option value="OpenAI-compatible"
                             @selected(old('penyedia', $pengaturanAI->penyedia) === 'OpenAI-compatible')>
                             OpenAI-compatible
@@ -74,24 +73,24 @@
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">Model</label>
+                    <label class="label">Model</label>
                     <input type="text" name="model"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            value="{{ old('model', $pengaturanAI->model) }}">
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">Kunci API</label>
+                    <label class="label">Kunci API</label>
                     <input type="password" name="api_key"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            placeholder="{{ $pengaturanAI->api_key ? 'API Key sudah tersimpan (kosongkan jika tidak diubah)' : 'Masukkan API Key' }}"
                            autocomplete="new-password">
 
-                    <p class="text-[9px] text-slate-400 mt-1">
+                    <p class="text-2xs text-slate-400 mt-1">
                         Disimpan terenkripsi. Kosongkan jika tidak ingin mengubah kunci.
                         Kunci baru diuji ke penyedia sebelum disimpan.
                     </p>
-                    <p class="text-[9px] mt-1 {{ $konfigurasi->apiKey ? 'text-emerald-600' : 'text-amber-600' }}">
+                    <p class="text-2xs mt-1 {{ $konfigurasi->apiKey ? 'text-brand-700' : 'text-amber-600' }}">
                         @if ($konfigurasi->driver === 'fake')
                             Driver AI: simulasi (AI_DRIVER=fake), kunci tidak dipakai.
                         @elseif ($konfigurasi->apiKey)
@@ -104,25 +103,25 @@
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">Base URL</label>
+                    <label class="label">Base URL</label>
                     <input type="text" name="base_url"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            value="{{ old('base_url', $pengaturanAI->base_url) }}">
                 </div>
 
             </div>
 
             <div>
-                <label class="label !text-[10px]">Instruksi persona</label>
+                <label class="label">Instruksi persona</label>
                 <textarea name="instruksi_persona"
-                          class="field !text-[10px] !py-2"
+                          class="field field-sm"
                           rows="2">{{ old('instruksi_persona', $pengaturanAI->instruksi_persona) }}</textarea>
             </div>
         </div>
 
 
         {{-- Ambang Keyakinan dan Eskalasi --}}
-        <div class="card !p-3 space-y-2.5">
+        <div class="card !p-4 space-y-2.5">
 
             <div class="font-semibold text-xs">
                 Ambang keyakinan dan eskalasi
@@ -131,27 +130,27 @@
             <div class="grid grid-cols-2 gap-3">
 
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Ambang keyakinan minimum
                     </label>
 
                     <input type="number" name="ambang_keyakinan"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            min="0" max="1" step="0.01"
                            value="{{ old('ambang_keyakinan', $pengaturanAI->ambang_keyakinan) }}">
 
-                    <p class="text-[9px] text-slate-400 mt-1 leading-relaxed">
+                    <p class="text-2xs text-slate-400 mt-1 leading-relaxed">
                         Di bawah nilai ini AI tidak membalas dan percakapan dieskalasi ke agen.
                     </p>
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Eskalasi bila pelanggan marah
                     </label>
 
                     <select name="eskalasi_pelanggan_marah"
-                            class="field !text-[10px] !py-1.5">
+                            class="field field-sm">
                         <option value="1"
                             @selected((string) old('eskalasi_pelanggan_marah', (int) $pengaturanAI->eskalasi_pelanggan_marah) === '1')>
                             Aktif
@@ -166,31 +165,31 @@
             </div>
 
             <div>
-                <label class="label !text-[10px]">
+                <label class="label">
                     Kata kunci eskalasi
                 </label>
 
                 <input type="text" name="kata_kunci_eskalasi"
-                       class="field !text-[10px] !py-1.5"
+                       class="field field-sm"
                        value="{{ old('kata_kunci_eskalasi', $pengaturanAI->kata_kunci_eskalasi) }}"
                        placeholder="admin, komplain, refund, bicara manusia, biaya mahal">
 
-                <p class="text-[9px] text-slate-400 mt-1">
+                <p class="text-2xs text-slate-400 mt-1">
                     Pisahkan setiap kata kunci dengan tanda koma.
                 </p>
             </div>
 
             <div>
-                <label class="label !text-[10px]">
+                <label class="label">
                     Nomor uji balasan otomatis
                 </label>
 
                 <input type="text" name="nomor_uji"
-                       class="field !text-[10px] !py-1.5"
+                       class="field field-sm"
                        value="{{ old('nomor_uji', $pengaturanAI->nomor_uji) }}"
                        placeholder="081234567890, 081298765432">
 
-                <p class="text-[9px] text-slate-400 mt-1">
+                <p class="text-2xs text-slate-400 mt-1">
                     Pada nomor ber-Mode AI "Otomatis", AI hanya membalas sendiri ke nomor pelanggan di daftar ini; pelanggan lain hanya mendapat saran. Kosong = semua pelanggan dibalas otomatis.
                 </p>
             </div>
@@ -199,61 +198,61 @@
 
 
         {{-- Anti-ban --}}
-        <div class="card !p-3 space-y-2.5">
+        <div class="card !p-4 space-y-2.5">
 
             <div class="font-semibold text-xs">Anti-ban</div>
 
             <div class="grid grid-cols-2 gap-x-3 gap-y-2">
 
                 <div>
-                    <label class="label !text-[10px]">Jeda minimum (detik)</label>
+                    <label class="label">Jeda minimum (detik)</label>
                     <input type="number" name="jeda_min"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            min="0"
                            value="{{ old('jeda_min', $pengaturanAI->jeda_min) }}">
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">Jeda maksimum (detik)</label>
+                    <label class="label">Jeda maksimum (detik)</label>
                     <input type="number" name="jeda_max"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            min="0"
                            value="{{ old('jeda_max', $pengaturanAI->jeda_max) }}">
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Batas pesan per hari per nomor
                     </label>
                     <input type="number" name="batas_pesan_harian"
-                           class="field !text-[10px] !py-1.5"
+                           class="field field-sm"
                            min="1"
                            value="{{ old('batas_pesan_harian', $pengaturanAI->batas_pesan_harian) }}">
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">Jam kirim</label>
+                    <label class="label">Jam kirim</label>
 
                     <div class="flex items-center gap-1">
                         <input type="time" name="jam_mulai"
-                               class="field !text-[10px] !py-1.5 min-w-0"
+                               class="field min-w-0 field-sm"
                                value="{{ old('jam_mulai', substr($pengaturanAI->jam_mulai, 0, 5)) }}">
 
                         <span class="text-slate-400">-</span>
 
                         <input type="time" name="jam_selesai"
-                               class="field !text-[10px] !py-1.5 min-w-0"
+                               class="field min-w-0 field-sm"
                                value="{{ old('jam_selesai', substr($pengaturanAI->jam_selesai, 0, 5)) }}">
                     </div>
                 </div>
 
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Variasi kalimat otomatis
                     </label>
 
                     <select name="variasi_kalimat"
-                            class="field !text-[10px] !py-1.5">
+                            class="field field-sm">
                         <option value="1"
                             @selected((string) old('variasi_kalimat', (int) $pengaturanAI->variasi_kalimat) === '1')>
                             Aktif
@@ -272,7 +271,7 @@
 
 
     {{-- KOLOM KANAN: KONSOL UJI --}}
-    <div class="card self-start !p-3 space-y-2.5">
+    <div class="card self-start !p-4 space-y-2.5">
 
         <div class="font-semibold text-xs">Konsol uji</div>
 
@@ -284,11 +283,11 @@
             @csrf
 
             <div>
-                <label class="label !text-[10px]">Pesan uji</label>
+                <label class="label">Pesan uji</label>
 
                 <textarea name="pesan"
                           id="pesanUjiAI"
-                          class="field !text-[10px] !py-2"
+                          class="field field-sm"
                           rows="4"
                           placeholder="Masukkan pesan pelanggan..."
                           required>Halo kak, hasil tryout anak saya belum keluar. Kalau mau refund biaya gimana caranya?</textarea>
@@ -296,25 +295,25 @@
 
             <button type="submit"
                     id="tombolUjiAI"
-                    class="btn btn-primary w-full !text-[10px] !py-1.5">
+                    class="btn btn-primary w-full btn-sm">
                 Jalankan uji
             </button>
 
         </form>
 
-        <div class="font-semibold text-[10px] pt-1">
+        <div class="font-semibold text-2xs pt-1">
             Hasil keputusan
         </div>
 
-        <div id="hasilUjiAI" class="text-[10px] space-y-2">
+        <div id="hasilUjiAI" class="text-2xs space-y-2">
             <p class="text-slate-500">Belum diuji. Pesan diproses seperti pesan pelanggan sungguhan, tetapi tidak ada yang dikirim.</p>
         </div>
 
         <div id="statusUjiAI"
-             class="hidden rounded-md text-[10px] leading-relaxed p-2.5">
+             class="hidden rounded-xl text-2xs leading-relaxed p-2.5">
         </div>
 
-        <div class="rounded-md bg-slate-50 text-slate-500 text-[9px] leading-relaxed p-2.5">
+        <div class="rounded-xl bg-slate-50 text-slate-500 text-2xs leading-relaxed p-2.5">
             Uji ini memanggil penyedia AI sungguhan (memakai sedikit saldo), kecuali pesan sudah diputuskan
             oleh aturan gratis: kata kunci eskalasi, nada marah, atau tanpa artikel relevan.
         </div>
@@ -373,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? data.artikel.map(a => `
                     <div class="flex justify-between gap-2">
                         <span class="min-w-0 break-words">${escapeHTML(a.kode)} ${escapeHTML(a.judul)}</span>
-                        <span class="shrink-0 ${a.dipakai ? 'text-emerald-600' : 'text-red-500'}">${Number(a.skor).toFixed(2).replace('.', ',')}</span>
+                        <span class="shrink-0 ${a.dipakai ? 'text-brand-700' : 'text-red-500'}">${Number(a.skor).toFixed(2).replace('.', ',')}</span>
                     </div>`).join('')
                 : '<p class="text-slate-500">Tidak ada artikel yang cocok.</p>';
 
@@ -413,24 +412,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 <div>
                     <b>5. Keputusan</b>
-                    <p class="mt-0.5 ${data.eskalasi ? 'text-red-600' : 'text-emerald-600'}">
+                    <p class="mt-0.5 ${data.eskalasi ? 'text-red-600' : 'text-brand-700'}">
                         ${data.eskalasi ? 'Eskalasi ke agen: ' + escapeHTML(data.alasan) : 'Kirim jawaban otomatis'}
                     </p>
                 </div>
 
                 <div>
                     <b>6. Yang diterima pelanggan</b>
-                    <div class="mt-1 rounded-md bg-slate-50 p-2 text-slate-600 leading-relaxed whitespace-pre-line">${escapeHTML(data.pesan_pelanggan)}</div>
+                    <div class="mt-1 rounded-xl bg-slate-50 p-2 text-slate-600 leading-relaxed whitespace-pre-line">${escapeHTML(data.pesan_pelanggan)}</div>
                     ${data.jawaban_ditolak ? `<p class="text-slate-400 mt-1">Jawaban yang ditolak (untuk dinilai): ${escapeHTML(data.jawaban_ditolak)}</p>` : ''}
                 </div>
 
-                <p class="text-slate-400 text-[9px]">
+                <p class="text-slate-400 text-2xs">
                     Mode: ${modeTeks}${data.token ? ` · ${data.token} token` : ''}${data.latensi_ms ? ` · ${data.latensi_ms} ms` : ''}
                 </p>
             `;
 
             status.textContent = 'Pengujian berhasil.';
-            status.className = 'rounded-md bg-emerald-50 text-emerald-700 text-[10px] p-2.5';
+            status.className = 'rounded-xl bg-brand-100 text-brand-800 text-2xs p-2.5';
 
         } catch (error) {
 
@@ -439,7 +438,7 @@ document.addEventListener('DOMContentLoaded', function () {
             `;
 
             status.textContent = 'Terjadi kesalahan saat menguji pesan.';
-            status.className = 'rounded-md bg-red-50 text-red-700 text-[10px] p-2.5';
+            status.className = 'rounded-xl bg-red-50 text-red-700 text-2xs p-2.5';
 
         } finally {
             tombol.disabled = false;

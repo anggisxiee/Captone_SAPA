@@ -4,7 +4,7 @@
 
 @section('actions')
     <a href="{{ route('kontak.ekspor', request()->only('q', 'jenjang', 'sumber')) }}"
-       class="btn btn-outline !text-[10px] !py-1.5">
+       class="btn btn-outline btn-sm">
         Ekspor CSV
     </a>
 @endsection
@@ -23,7 +23,7 @@
 @endphp
 
 @if ($errors->any())
-    <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+    <div class="mb-3 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
         @foreach ($errors->all() as $error)
             <div>{{ $error }}</div>
         @endforeach
@@ -34,26 +34,26 @@
 
     {{-- Pencarian dan filter --}}
     <form method="GET" action="{{ route('kontak') }}" class="flex items-center gap-2 mb-3">
-        <input name="q" value="{{ $q }}" class="field max-w-xs !text-[10px] !py-1.5" placeholder="Cari nama atau nomor">
+        <input name="q" value="{{ $q }}" class="field max-w-xs field-sm" placeholder="Cari nama atau nomor">
 
-        <select name="jenjang" class="field w-auto !text-[10px] !py-1.5" onchange="this.form.submit()">
+        <select name="jenjang" class="field w-auto field-sm" onchange="this.form.submit()">
             <option value="">Semua jenjang</option>
             @foreach ($daftarJenjang as $j)
                 <option value="{{ $j }}" @selected($jenjang === $j)>{{ $j }}</option>
             @endforeach
         </select>
 
-        <select name="sumber" class="field w-auto !text-[10px] !py-1.5" onchange="this.form.submit()">
+        <select name="sumber" class="field w-auto field-sm" onchange="this.form.submit()">
             <option value="">Semua sumber</option>
             @foreach ($daftarSumber as $s)
                 <option value="{{ $s }}" @selected($sumber === $s)>{{ $s }}</option>
             @endforeach
         </select>
 
-        <button class="btn btn-outline !text-[10px] !py-1.5">Cari</button>
+        <button class="btn btn-outline btn-sm">Cari</button>
 
         @if ($q !== '' || $jenjang !== '' || $sumber !== '')
-            <a href="{{ route('kontak') }}" class="text-[10px] text-slate-500 underline">Atur ulang</a>
+            <a href="{{ route('kontak') }}" class="text-2xs text-slate-500 underline">Atur ulang</a>
         @endif
     </form>
 
@@ -74,7 +74,7 @@
             <thead class="bg-slate-50">
                 <tr>
                     @foreach (['Nama','Nomor WhatsApp','Jenjang','Mata pelajaran','Sumber','Tahap','Terakhir dihubungi','Aksi'] as $h)
-                        <th class="th !text-[9px] !px-1.5 !py-2 text-left">{{ $h }}</th>
+                        <th class="th text-left">{{ $h }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -83,20 +83,20 @@
                 @forelse ($kontak as $k)
                     @php $terakhir = $k->percakapan->max('pesan_terakhir_pada'); @endphp
                     <tr>
-                        <td class="td !text-[10px] !px-1.5 !py-2 font-medium break-words">{{ $k->nama_tampil }}</td>
-                        <td class="td !text-[9px] !px-1.5 !py-2 break-all">{{ $k->nomor_telepon }}</td>
-                        <td class="td !text-[9px] !px-1.5 !py-2">{{ trim(($k->jenjang ?? '') . ' ' . ($k->kelas ? 'Kelas ' . $k->kelas : '')) ?: '-' }}</td>
-                        <td class="td !text-[9px] !px-1.5 !py-2 break-words">{{ $k->mapel ?: '-' }}</td>
-                        <td class="td !text-[9px] !px-1.5 !py-2 break-words">{{ $k->sumber ?: '-' }}</td>
-                        <td class="td !px-1.5 !py-2">
-                            <span class="badge b-slate !text-[8px] !px-1.5 !py-0.5">{{ $k->prospek ? ucfirst($k->prospek->tahap) : '-' }}</span>
+                        <td class="td font-medium break-words td-sm">{{ $k->nama_tampil }}</td>
+                        <td class="td break-all td-sm">{{ $k->nomor_telepon }}</td>
+                        <td class="td td-sm">{{ trim(($k->jenjang ?? '') . ' ' . ($k->kelas ? 'Kelas ' . $k->kelas : '')) ?: '-' }}</td>
+                        <td class="td break-words td-sm">{{ $k->mapel ?: '-' }}</td>
+                        <td class="td break-words td-sm">{{ $k->sumber ?: '-' }}</td>
+                        <td class="td td-sm">
+                            <span class="badge b-slate">{{ $k->prospek ? ucfirst($k->prospek->tahap) : '-' }}</span>
                         </td>
-                        <td class="td !text-[9px] !px-1.5 !py-2 break-words">{{ $terakhir ? \Illuminate\Support\Carbon::parse($terakhir)->diffForHumans() : '-' }}</td>
-                        <td class="td !px-1.5 !py-2">
+                        <td class="td break-words td-sm">{{ $terakhir ? \Illuminate\Support\Carbon::parse($terakhir)->diffForHumans() : '-' }}</td>
+                        <td class="td td-sm">
                             @if ($bolehUbah($k))
                                 <button type="button"
                                     @click="c = @js(['id' => $k->id, 'nama' => $k->nama, 'nomor_telepon' => $k->nomor_telepon, 'jenjang' => $k->jenjang, 'kelas' => $k->kelas, 'mapel' => $k->mapel, 'kota' => $k->kota, 'sumber' => $k->sumber, 'label' => $k->label, 'percakapanId' => $k->percakapan->sortByDesc('pesan_terakhir_pada')->first()?->id]); open = true"
-                                    class="btn btn-outline !text-[9px] !px-2 !py-1">
+                                    class="btn btn-outline btn-xs">
                                     Ubah
                                 </button>
                             @endif
@@ -104,7 +104,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="td !text-[11px] text-center text-slate-400 !py-6">
+                        <td colspan="8" class="td !text-xs text-center text-slate-400 !py-6">
                             {{ ($q !== '' || $jenjang !== '' || $sumber !== '') ? 'Kontak tidak ditemukan.' : 'Belum ada kontak. Kontak muncul otomatis saat ada pesan masuk.' }}
                         </td>
                     </tr>
@@ -113,7 +113,7 @@
         </table>
     </div>
 
-    <div class="flex items-center justify-between mt-2 text-[10px] text-slate-400">
+    <div class="flex items-center justify-between mt-2 text-2xs text-slate-400">
         <span>
             @if ($kontak->total() > 0)
                 Menampilkan {{ $kontak->firstItem() }}–{{ $kontak->lastItem() }} dari {{ $kontak->total() }} kontak
@@ -129,7 +129,7 @@
     <div x-show="open" x-cloak
          class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4"
          @keydown.escape.window="open=false">
-        <div @click.outside="open=false" class="bg-white rounded-xl p-4 w-full max-w-md space-y-3 shadow-xl">
+        <div @click.outside="open=false" class="bg-white rounded-2xl p-4 w-full max-w-md space-y-3 shadow-xl">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-semibold">Ubah kontak</h3>
                 <button type="button" @click="open=false" class="text-slate-400 text-sm">✕</button>
@@ -146,55 +146,55 @@
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="label !text-[10px]">Nama lengkap</label>
-                        <input name="nama" class="field !text-[11px] !py-1.5" x-model="c.nama" maxlength="255">
+                        <label class="label">Nama lengkap</label>
+                        <input name="nama" class="field" x-model="c.nama" maxlength="255">
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Nomor WhatsApp</label>
-                        <input name="nomor_telepon" required class="field !text-[11px] !py-1.5" x-model="c.nomor_telepon">
-                        <p class="text-[9px] text-slate-400 mt-1">Nomor tidak boleh sama dengan kontak lain.</p>
+                        <label class="label">Nomor WhatsApp</label>
+                        <input name="nomor_telepon" required class="field" x-model="c.nomor_telepon">
+                        <p class="text-2xs text-slate-400 mt-1">Nomor tidak boleh sama dengan kontak lain.</p>
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Jenjang</label>
-                        <input name="jenjang" class="field !text-[11px] !py-1.5" x-model="c.jenjang" maxlength="100">
+                        <label class="label">Jenjang</label>
+                        <input name="jenjang" class="field" x-model="c.jenjang" maxlength="100">
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Kelas</label>
-                        <input name="kelas" class="field !text-[11px] !py-1.5" x-model="c.kelas" maxlength="50">
+                        <label class="label">Kelas</label>
+                        <input name="kelas" class="field" x-model="c.kelas" maxlength="50">
                     </div>
 
                     <div class="col-span-2">
-                        <label class="label !text-[10px]">Mata pelajaran peminatan</label>
-                        <input name="mapel" class="field !text-[11px] !py-1.5" x-model="c.mapel" maxlength="255">
+                        <label class="label">Mata pelajaran peminatan</label>
+                        <input name="mapel" class="field" x-model="c.mapel" maxlength="255">
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Kota</label>
-                        <input name="kota" class="field !text-[11px] !py-1.5" x-model="c.kota" maxlength="100">
+                        <label class="label">Kota</label>
+                        <input name="kota" class="field" x-model="c.kota" maxlength="100">
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Sumber</label>
-                        <input name="sumber" class="field !text-[11px] !py-1.5" x-model="c.sumber" maxlength="100">
+                        <label class="label">Sumber</label>
+                        <input name="sumber" class="field" x-model="c.sumber" maxlength="100">
                     </div>
 
                     <div class="col-span-2">
-                        <label class="label !text-[10px]">Label</label>
-                        <input name="label" class="field !text-[11px] !py-1.5" x-model="c.label" maxlength="100" placeholder="mis. VIP, tindak lanjut minggu ini">
+                        <label class="label">Label</label>
+                        <input name="label" class="field" x-model="c.label" maxlength="100" placeholder="mis. VIP, tindak lanjut minggu ini">
                     </div>
                 </div>
 
-                <p class="text-[9px] text-slate-400 mt-2">
+                <p class="text-2xs text-slate-400 mt-2">
                     Tahap prospek diubah di halaman Prospek.
-                    <a x-show="c.percakapanId" :href="'{{ route('kotak-masuk') }}?percakapan=' + c.percakapanId" class="text-teal-700 underline">Lihat riwayat percakapan</a>
+                    <a x-show="c.percakapanId" :href="'{{ route('kotak-masuk') }}?percakapan=' + c.percakapanId" class="text-brand-700 underline">Lihat riwayat percakapan</a>
                 </p>
 
                 <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" @click="open=false" class="btn btn-outline !text-[10px] !py-1.5 !px-2.5">Batal</button>
-                    <button type="submit" class="btn btn-primary !text-[10px] !py-1.5 !px-2.5">Simpan</button>
+                    <button type="button" @click="open=false" class="btn btn-outline btn-sm">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
                 </div>
             </form>
 
@@ -204,8 +204,8 @@
                       class="border-t border-slate-100 pt-3 flex items-center justify-between">
                     @csrf
                     @method('DELETE')
-                    <span class="text-[9px] text-slate-400">Menghapus juga percakapan, pesan, dan prospeknya.</span>
-                    <button type="submit" class="btn btn-danger !text-[10px] !py-1.5 !px-2.5">Hapus kontak</button>
+                    <span class="text-2xs text-slate-400">Menghapus juga percakapan, pesan, dan prospeknya.</span>
+                    <button type="submit" class="btn btn-danger btn-sm">Hapus kontak</button>
                 </form>
             @endif
         </div>

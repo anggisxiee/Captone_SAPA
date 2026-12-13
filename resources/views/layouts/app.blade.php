@@ -69,8 +69,8 @@
     <aside class="w-60 shrink-0 z-10 bg-white shadow-[1px_0_3px_rgba(16,24,40,0.06)] flex flex-col h-screen sticky top-0">
 
         {{-- Logo --}}
-        <div class="px-6 pt-7 pb-6">
-            <img src="{{ asset('images/logo.svg') }}" alt="Logo SAPA" class="h-10 w-auto">
+        <div class="px-8 pt-7 pb-6">
+            <img src="{{ asset('images/title.svg') }}" alt="Logo SAPA" class="h-9 w-auto">
         </div>
 
         {{-- Menu Navigasi --}}
