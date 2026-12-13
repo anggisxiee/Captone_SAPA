@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Prospek')
@@ -8,7 +7,7 @@
     <button
         type="button"
         @click="$dispatch('buka-tambah-prospek')"
-        class="rounded-md bg-teal-600 px-3 py-2 text-[10px] font-medium text-white hover:bg-teal-700"
+        class="btn btn-primary btn-sm"
     >
         + Tambah Prospek
     </button>
@@ -53,7 +52,7 @@
         },
 
         warna(kode) {
-            return { tinggi: 'text-emerald-700 bg-emerald-50', sedang: 'text-amber-700 bg-amber-50', rendah: 'text-slate-600 bg-slate-100' }[kode] || '';
+            return { tinggi: 'text-brand-800 bg-brand-100', sedang: 'text-amber-700 bg-amber-50', rendah: 'text-slate-600 bg-slate-100' }[kode] || '';
         },
 
         get prospekTerpilih() {
@@ -66,7 +65,7 @@
 
     {{-- Notifikasi Validasi --}}
     @if ($errors->any())
-        <div class="rounded-md border border-red-200 bg-red-50 p-3 text-red-700">
+        <div class="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">
             <div class="font-semibold mb-1">Data belum berhasil disimpan:</div>
             <ul class="list-disc pl-4">
                 @foreach ($errors->all() as $error)
@@ -91,13 +90,13 @@
             <button
                 type="button"
                 @click="filterTahap = filterTahap === item.kode ? '' : item.kode"
-                class="bg-white border rounded-lg p-3 text-left hover:border-teal-400"
-                :class="filterTahap === item.kode ? 'border-teal-500 ring-1 ring-teal-100' : 'border-slate-200'"
+                class="bg-brand-400 rounded-2xl p-4 text-left transition hover:bg-brand-300"
+                :class="filterTahap === item.kode ? 'ring-2 ring-ink ring-offset-2 ring-offset-slate-50' : ''"
             >
-                <div class="text-[10px] text-slate-500" x-text="item.label"></div>
+                <div class="text-xs font-medium text-ink/70" x-text="item.label"></div>
 
                 <div
-                    class="text-xl font-semibold text-slate-800"
+                    class="text-2xl font-bold tracking-tight text-ink"
                     x-text="data.filter(p => p.tahap === item.kode).length"
                 ></div>
             </button>
@@ -107,7 +106,7 @@
     </div>
 
     {{-- Pencarian dan Filter --}}
-    <div class="bg-white border border-slate-200 rounded-lg p-3">
+    <div class="card !p-4">
 
         <div class="flex flex-col md:flex-row gap-2">
 
@@ -116,14 +115,14 @@
                     type="text"
                     x-model="kataKunci"
                     placeholder="Cari nama atau nomor telepon..."
-                    class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                    class="field"
                 >
             </div>
 
             <div class="md:w-44">
                 <select
                     x-model="filterTahap"
-                    class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                    class="field"
                 >
                     <option value="">Semua Tahap</option>
                     <option value="baru">Baru</option>
@@ -138,7 +137,7 @@
             <div class="md:w-52">
                 <select
                     x-model="filterProgram"
-                    class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                    class="field"
                 >
                     <option value="">Semua Program</option>
 
@@ -151,7 +150,7 @@
             <button
                 type="button"
                 @click="kataKunci = ''; filterTahap = ''; filterProgram = ''; sel = null"
-                class="rounded-md border border-slate-200 px-3 py-2 text-xs text-slate-600 hover:bg-slate-50"
+                class="btn btn-outline btn-sm"
             >
                 Reset
             </button>
@@ -174,7 +173,7 @@
                 'batal'
             ]" :key="tahap">
 
-                <div class="bg-slate-100 rounded-lg p-2 min-h-36">
+                <div class="bg-slate-100 rounded-xl p-2 min-h-36">
 
                     <div class="flex items-center justify-between mb-2">
                         <span
@@ -183,7 +182,7 @@
                         ></span>
 
                         <span
-                            class="rounded-full bg-white px-2 py-0.5 text-[10px] text-slate-500"
+                            class="rounded-full bg-white px-2 py-0.5 text-2xs text-slate-500"
                             x-text="dataTahap(tahap).length"
                         ></span>
                     </div>
@@ -195,8 +194,8 @@
                             <button
                                 type="button"
                                 @click="sel = p.id"
-                                class="w-full rounded-md border bg-white p-2 text-left hover:border-teal-400"
-                                :class="sel === p.id ? 'border-teal-500 ring-1 ring-teal-100' : 'border-slate-200'"
+                                class="w-full rounded-xl border bg-white p-3 text-left shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:border-brand-500"
+                                :class="sel === p.id ? 'border-brand-500 ring-2 ring-brand-300' : 'border-transparent'"
                             >
 
                                 <div
@@ -205,13 +204,13 @@
                                 ></div>
 
                                 <div
-                                    class="text-[10px] text-slate-500 mt-1"
+                                    class="text-2xs text-slate-500 mt-1"
                                     x-text="p.info || 'Program belum diisi'"
                                 ></div>
 
                                 <div class="flex items-center justify-between mt-2">
 
-                                    <span class="text-[10px] text-slate-500">
+                                    <span class="text-2xs text-slate-500">
                                         Skor
                                     </span>
 
@@ -229,7 +228,7 @@
 
                         <div
                             x-show="dataTahap(tahap).length === 0"
-                            class="text-center text-[10px] text-slate-400 py-4"
+                            class="text-center text-2xs text-slate-400 py-4"
                         >
                             Belum ada prospek
                         </div>
@@ -243,7 +242,7 @@
         </div>
 
         {{-- Detail Prospek --}}
-        <div class="bg-white border border-slate-200 rounded-lg p-3">
+        <div class="card !p-4">
 
             <div class="font-semibold text-slate-800 mb-3">
                 Detail Prospek
@@ -254,7 +253,7 @@
                 <div class="space-y-3">
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Nama Prospek</div>
+                        <div class="text-2xs text-slate-500">Nama Prospek</div>
                         <div
                             class="font-semibold text-slate-800"
                             x-text="prospekTerpilih.nama"
@@ -262,25 +261,25 @@
                     </div>
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Nomor Telepon</div>
+                        <div class="text-2xs text-slate-500">Nomor Telepon</div>
                         <div x-text="prospekTerpilih.telp || '-'"></div>
                     </div>
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Jenjang dan Program</div>
+                        <div class="text-2xs text-slate-500">Jenjang dan Program</div>
                         <div x-text="prospekTerpilih.info || '-'"></div>
                     </div>
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Tahap Pipeline</div>
+                        <div class="text-2xs text-slate-500">Tahap Pipeline</div>
                         <span
-                            class="inline-block rounded-full bg-teal-50 text-teal-700 px-2 py-1 text-[10px]"
+                            class="inline-block rounded-full bg-brand-100 text-brand-700 px-2 py-1 text-2xs"
                             x-text="namaTahap(prospekTerpilih.tahap)"
                         ></span>
                     </div>
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Skor Prioritas</div>
+                        <div class="text-2xs text-slate-500">Skor Prioritas</div>
                         <div
                             class="inline-block rounded px-2 py-0.5 text-xl font-semibold"
                             :class="warna(prospekTerpilih.warnaSkor)"
@@ -290,32 +289,32 @@
 
                     {{-- Rincian skor (BR06) --}}
                     <div class="space-y-1.5">
-                        <div class="text-[10px] text-slate-500">Rincian skor</div>
+                        <div class="text-2xs text-slate-500">Rincian skor</div>
                         <template x-for="k in prospekTerpilih.rincian" :key="k.kunci">
                             <div>
-                                <div class="flex justify-between text-[10px]">
+                                <div class="flex justify-between text-2xs">
                                     <span class="text-slate-700" x-text="k.label + ' (bobot ' + k.bobot + ')'"></span>
                                     <span class="font-semibold" x-text="k.poin + ' poin'"></span>
                                 </div>
                                 <div class="h-1 bg-slate-100 rounded-full overflow-hidden my-0.5">
-                                    <div class="h-full bg-teal-500 rounded-full" :style="'width:' + Math.round(k.nilai * 100) + '%'"></div>
+                                    <div class="h-full bg-brand-400 rounded-full" :style="'width:' + Math.round(k.nilai * 100) + '%'"></div>
                                 </div>
-                                <div class="text-[9px] text-slate-400" x-text="k.keterangan"></div>
+                                <div class="text-2xs text-slate-400" x-text="k.keterangan"></div>
                             </div>
                         </template>
-                        <div x-show="!prospekTerpilih.rincian.length" class="text-[10px] text-slate-400">
+                        <div x-show="!prospekTerpilih.rincian.length" class="text-2xs text-slate-400">
                             Skor belum dihitung. Jalankan <code>php artisan prospek:hitung-ulang</code>.
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-[10px] text-slate-500">Penanggung Jawab</div>
+                        <div class="text-2xs text-slate-500">Penanggung Jawab</div>
                         <div x-text="prospekTerpilih.pj || 'Belum ditugaskan'"></div>
                     </div>
 
                     <a x-show="prospekTerpilih.percakapanId"
                        :href="'{{ route('kotak-masuk') }}?percakapan=' + prospekTerpilih.percakapanId"
-                       class="inline-block text-[11px] text-teal-700 underline">
+                       class="inline-block text-xs text-brand-700 underline">
                         Buka percakapan di Kotak Masuk
                     </a>
 
@@ -329,9 +328,9 @@
                         @csrf
                         @method('PATCH')
 
-                        <div class="text-[10px] font-semibold text-slate-700">Tindak lanjut</div>
+                        <div class="text-2xs font-semibold text-slate-700">Tindak lanjut</div>
 
-                        <select name="tahap" :value="prospekTerpilih.tahap" class="w-full rounded-md border border-slate-200 px-2 py-1.5 text-xs">
+                        <select name="tahap" :value="prospekTerpilih.tahap" class="field field-sm">
                             <template x-for="t in ['baru','dihubungi','tertarik','penawaran','daftar','batal']" :key="t">
                                 <option :value="t" :selected="t === prospekTerpilih.tahap" x-text="namaTahap(t)"></option>
                             </template>
@@ -340,37 +339,37 @@
                         <textarea
                             name="catatan" rows="2" required maxlength="2000"
                             placeholder="Catatan aktivitas (wajib)"
-                            class="w-full rounded-md border border-slate-200 px-2 py-1.5 text-xs"
+                            class="field field-sm"
                         ></textarea>
 
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Tindak lanjut berikutnya</label>
+                            <label class="block text-2xs text-slate-500 mb-0.5">Tindak lanjut berikutnya</label>
                             <input type="date" name="tindak_lanjut_berikut" :value="prospekTerpilih.tindakLanjut || ''"
                                    min="{{ now()->format('Y-m-d') }}"
-                                   class="w-full rounded-md border border-slate-200 px-2 py-1.5 text-xs">
+                                   class="field field-sm">
                         </div>
 
-                        <button type="submit" class="w-full rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700">
+                        <button type="submit" class="btn btn-primary btn-sm w-full">
                             Simpan
                         </button>
                     </form>
 
                     {{-- Riwayat aktivitas --}}
                     <div class="border-t border-slate-100 pt-3">
-                        <div class="text-[10px] font-semibold text-slate-700 mb-1.5">Riwayat aktivitas</div>
+                        <div class="text-2xs font-semibold text-slate-700 mb-1.5">Riwayat aktivitas</div>
                         <template x-for="(a, i) in prospekTerpilih.aktivitas" :key="i">
-                            <div class="mb-2 rounded-md bg-slate-50 p-2">
+                            <div class="mb-2 rounded-xl bg-slate-50 p-2">
                                 <div class="text-slate-700" x-text="a.catatan"></div>
-                                <div class="text-[9px] text-slate-400 mt-0.5" x-text="a.oleh + ' · ' + a.waktu"></div>
+                                <div class="text-2xs text-slate-400 mt-0.5" x-text="a.oleh + ' · ' + a.waktu"></div>
                             </div>
                         </template>
-                        <div x-show="!prospekTerpilih.aktivitas.length" class="text-[10px] text-slate-400">Belum ada aktivitas.</div>
+                        <div x-show="!prospekTerpilih.aktivitas.length" class="text-2xs text-slate-400">Belum ada aktivitas.</div>
                     </div>
 
                     <button
                         type="button"
                         @click="sel = null"
-                        class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs text-slate-600 hover:bg-slate-50"
+                        class="btn btn-outline btn-sm w-full"
                     >
                         Tutup Detail
                     </button>
@@ -392,7 +391,7 @@
     </div>
 
     {{-- Faktor Penilaian --}}
-    <div class="bg-white border border-slate-200 rounded-lg p-3">
+    <div class="card !p-4">
 
         <div class="font-semibold text-slate-800 mb-3">
             Bobot Skor Prioritas (rincian per prospek ada pada detail)
@@ -404,18 +403,18 @@
 
                 <div>
                     <div class="flex justify-between gap-2 mb-1">
-                        <span class="text-[10px] text-slate-600">
+                        <span class="text-2xs text-slate-600">
                             {{ $item[0] }}
                         </span>
 
-                        <span class="text-[10px] font-semibold text-teal-700">
+                        <span class="text-2xs font-semibold text-brand-700">
                             {{ $item[1] }}%
                         </span>
                     </div>
 
                     <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                         <div
-                            class="h-full bg-teal-500 rounded-full"
+                            class="h-full bg-brand-400 rounded-full"
                             style="width: {{ $item[1] }}%"
                         ></div>
                     </div>
@@ -438,7 +437,7 @@
 
         <div
             @click.outside="bukaTambah = false"
-            class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-xl"
+            class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-xl"
         >
 
             <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
@@ -448,7 +447,7 @@
                         Tambah Prospek
                     </h2>
 
-                    <p class="text-[10px] text-slate-500">
+                    <p class="text-2xs text-slate-500">
                         Masukkan informasi calon siswa
                     </p>
                 </div>
@@ -482,7 +481,7 @@
                         required
                         maxlength="255"
                         placeholder="Masukkan nama calon siswa"
-                        class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        class="field"
                     >
                 </div>
 
@@ -498,7 +497,7 @@
                         required
                         maxlength="20"
                         placeholder="Contoh: 081234567890"
-                        class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        class="field"
                     >
                 </div>
 
@@ -511,7 +510,7 @@
 
                         <select
                             name="jenjang"
-                            class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                            class="field"
                         >
                             <option value="">Pilih Jenjang</option>
                             <option value="SD" @selected(old('jenjang') === 'SD')>SD</option>
@@ -533,7 +532,7 @@
                             value="{{ old('program') }}"
                             maxlength="255"
                             placeholder="Contoh: UTBK SNBT"
-                            class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                            class="field"
                         >
                     </div>
 
@@ -541,7 +540,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 
-                    <p class="text-[10px] text-slate-400 self-end pb-2">
+                    <p class="text-2xs text-slate-400 self-end pb-2">
                         Skor prioritas dihitung otomatis dari data dan percakapan.
                     </p>
 
@@ -553,7 +552,7 @@
                         <select
                             name="tahap"
                             required
-                            class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                            class="field"
                         >
                             <option value="baru" @selected(old('tahap', 'baru') === 'baru')>Baru</option>
                             <option value="dihubungi" @selected(old('tahap') === 'dihubungi')>Dihubungi</option>
@@ -573,7 +572,7 @@
 
                     <select
                         name="sumber"
-                        class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                        class="field"
                     >
                         <option value="">Pilih Sumber</option>
                         <option value="WhatsApp" @selected(old('sumber') === 'WhatsApp')>WhatsApp</option>
@@ -593,7 +592,7 @@
                         name="catatan"
                         rows="3"
                         placeholder="Tambahkan catatan mengenai calon siswa..."
-                        class="w-full rounded-md border border-slate-200 px-3 py-2 text-xs"
+                        class="field"
                     >{{ old('catatan') }}</textarea>
                 </div>
 
@@ -602,14 +601,14 @@
                     <button
                         type="button"
                         @click="bukaTambah = false"
-                        class="rounded-md border border-slate-200 px-4 py-2 text-xs text-slate-600 hover:bg-slate-50"
+                        class="btn btn-outline"
                     >
                         Batal
                     </button>
 
                     <button
                         type="submit"
-                        class="rounded-md bg-teal-600 px-4 py-2 text-xs font-medium text-white hover:bg-teal-700"
+                        class="btn btn-primary"
                     >
                         Simpan Prospek
                     </button>

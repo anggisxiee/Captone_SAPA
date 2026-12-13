@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 @section('title', 'Tim dan Akses')
 @section('subtitle', 'Pengguna, peran, dan hak akses per nomor WhatsApp')
@@ -34,7 +33,7 @@
         <button
             type="button"
             @click="open = true; peran = 'Agen/CS'"
-            class="btn btn-primary !text-[10px] !px-3 !py-1.5"
+            class="btn btn-primary btn-sm"
         >
             Tambah pengguna
         </button>
@@ -42,13 +41,13 @@
 
     {{-- Notifikasi --}}
     @if (session('success'))
-        <div class="mb-3 rounded-lg bg-green-50 text-green-700 px-3 py-2 text-[10px]">
+        <div class="mb-3 rounded-xl bg-brand-100 text-brand-800 px-3 py-2 text-2xs">
             {{ session('success') }}
         </div>
     @endif
 
     @if ($errors->any())
-        <div class="mb-3 rounded-lg bg-red-50 text-red-600 px-3 py-2 text-[10px]">
+        <div class="mb-3 rounded-xl bg-red-50 text-red-600 px-3 py-2 text-2xs">
             <ul class="list-disc pl-4">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -72,7 +71,7 @@
             <thead class="bg-slate-50">
                 <tr>
                     @foreach (['Nama', 'Email', 'Peran', 'Status', 'Terakhir masuk', 'Aksi'] as $h)
-                        <th class="th !text-[10px] !px-3 !py-2">
+                        <th class="th">
                             {{ $h }}
                         </th>
                     @endforeach
@@ -82,36 +81,36 @@
             <tbody>
                 @forelse ($pengguna as $user)
                     <tr>
-                        <td class="td !text-[10px] !px-3 !py-2 font-medium">
+                        <td class="td font-medium td-sm">
                             {{ $user->name }}
                         </td>
 
-                        <td class="td !text-[10px] !px-3 !py-2 text-slate-500 break-all">
+                        <td class="td text-slate-500 break-all td-sm">
                             {{ $user->email }}
                         </td>
 
-                        <td class="td !text-[10px] !px-3 !py-2">
+                        <td class="td td-sm">
                             {{ $user->role }}
                         </td>
 
-                        <td class="td !text-[10px] !px-3 !py-2">
-                            <span class="badge {{ $user->status === 'Aktif' ? 'b-green' : 'b-slate' }} !text-[9px] !px-2 !py-0.5">
+                        <td class="td td-sm">
+                            <span class="badge {{ $user->status === 'Aktif' ? 'b-green' : 'b-slate' }}">
                                 {{ $user->status }}
                             </span>
                         </td>
 
-                        <td class="td !text-[10px] !px-3 !py-2 text-slate-500">
+                        <td class="td text-slate-500 td-sm">
                             {{ $user->last_login_at
                                 ? \Illuminate\Support\Carbon::parse($user->last_login_at)->format('d/m/Y H:i')
                                 : 'Belum tercatat'
                             }}
                         </td>
 
-                        <td class="td !text-[10px] !px-2 !py-2">
+                        <td class="td td-sm">
                             <div class="flex flex-col gap-1">
                                 <a
                                     href="{{ route('tim-akses.edit', $user->id) }}"
-                                    class="btn btn-outline !text-[9px] !px-2 !py-1 text-center"
+                                    class="btn btn-outline text-center btn-xs"
                                 >
                                     Ubah
                                 </a>
@@ -126,7 +125,7 @@
 
                                     <button
                                         type="submit"
-                                        class="text-[9px] text-teal-700 hover:underline"
+                                        class="text-2xs text-brand-700 hover:underline"
                                     >
                                         {{ $user->status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
@@ -142,7 +141,7 @@
 
                                     <button
                                         type="submit"
-                                        class="text-[9px] text-red-600 hover:underline"
+                                        class="text-2xs text-red-600 hover:underline"
                                     >
                                         Hapus
                                     </button>
@@ -152,7 +151,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="td text-center !py-8 text-slate-400 !text-[10px]">
+                        <td colspan="6" class="td text-center !py-8 text-slate-400 td-sm">
                             Belum ada data pengguna.
                         </td>
                     </tr>
@@ -162,7 +161,7 @@
     </div>
 
     {{-- Jumlah pengguna --}}
-    <div class="text-[10px] text-slate-400 mt-2">
+    <div class="text-2xs text-slate-400 mt-2">
         {{ $pengguna->count() }} pengguna ·
         {{ $pengguna->where('status', 'Aktif')->count() }} aktif
     </div>
@@ -175,7 +174,7 @@
     >
         <div
             @click.outside="open = false"
-            class="bg-white rounded-xl p-4 w-full max-w-xl space-y-3 max-h-[90vh] overflow-y-auto"
+            class="bg-white rounded-2xl p-4 w-full max-w-xl space-y-3 max-h-[90vh] overflow-y-auto"
         >
             <div class="flex items-center justify-between">
                 <h3 class="font-semibold text-sm">
@@ -208,11 +207,11 @@
                 {{-- Nama dan email --}}
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="label !text-[10px]">Nama lengkap</label>
+                        <label class="label">Nama lengkap</label>
                         <input
                             type="text"
                             name="name"
-                            class="field !text-[10px] !py-1.5"
+                            class="field field-sm"
                             value="{{ old('name', $editUser->name ?? '') }}"
                             placeholder="Masukkan nama"
                             required
@@ -220,11 +219,11 @@
                     </div>
 
                     <div>
-                        <label class="label !text-[10px]">Email</label>
+                        <label class="label">Email</label>
                         <input
                             type="email"
                             name="email"
-                            class="field !text-[10px] !py-1.5"
+                            class="field field-sm"
                             value="{{ old('email', $editUser->email ?? '') }}"
                             placeholder="Masukkan email"
                             required
@@ -234,7 +233,7 @@
 
                 {{-- Password --}}
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Password
                         @if ($editMode)
                             <span class="text-slate-400">(Kosongkan jika tidak diubah)</span>
@@ -244,7 +243,7 @@
                     <input
                         type="password"
                         name="password"
-                        class="field !text-[10px] !py-1.5"
+                        class="field field-sm"
                         placeholder="{{ $editMode ? 'Password baru (opsional)' : 'Minimal 8 karakter' }}"
                         {{ $editMode ? '' : 'required' }}
                     >
@@ -252,7 +251,7 @@
 
                 {{-- Peran --}}
                 <div>
-                    <label class="label !text-[10px]">Peran</label>
+                    <label class="label">Peran</label>
 
                     <input type="hidden" name="role" :value="peran">
 
@@ -262,15 +261,15 @@
                                 type="button"
                                 @click="peran = @js($nama)"
                                 :class="peran === @js($nama)
-                                    ? 'border-teal-600 bg-teal-50'
+                                    ? 'border-brand-600 bg-brand-100'
                                     : 'border-slate-200'"
-                                class="border rounded-lg p-2 text-left"
+                                class="border rounded-xl p-2 text-left"
                             >
-                                <div class="font-medium text-[10px]">
+                                <div class="font-medium text-2xs">
                                     {{ $nama }}
                                 </div>
 
-                                <div class="text-[9px] text-slate-500 mt-1 leading-relaxed">
+                                <div class="text-2xs text-slate-500 mt-1 leading-relaxed">
                                     {{ $ket }}
                                 </div>
                             </button>
@@ -281,11 +280,11 @@
                 {{-- Status khusus edit --}}
                 @if ($editMode)
                     <div>
-                        <label class="label !text-[10px]">Status pengguna</label>
+                        <label class="label">Status pengguna</label>
 
                         <select
                             name="status"
-                            class="field !text-[10px] !py-1.5"
+                            class="field field-sm"
                             required
                         >
                             <option value="Aktif"
@@ -303,12 +302,12 @@
 
                 {{-- Hak akses WhatsApp --}}
                 <div>
-                    <label class="label !text-[10px]">
+                    <label class="label">
                         Hak akses per nomor WhatsApp
                     </label>
 
                     <div class="overflow-x-auto">
-                        <table class="w-full border border-slate-200 rounded-lg table-fixed">
+                        <table class="w-full border border-slate-200 rounded-xl table-fixed">
                             <colgroup>
                                 <col style="width: 30%">
                                 @foreach ($level as $l)
@@ -318,12 +317,12 @@
 
                             <thead>
                                 <tr>
-                                    <th class="th !text-[9px] !px-2 !py-2">
+                                    <th class="th">
                                         Nomor
                                     </th>
 
                                     @foreach ($level as $l)
-                                        <th class="th !text-[9px] !px-1 !py-2 text-center">
+                                        <th class="th text-center">
                                             {{ $l }}
                                         </th>
                                     @endforeach
@@ -340,7 +339,7 @@
                                     @endphp
 
                                     <tr>
-                                        <td class="td !text-[9px] !px-2 !py-2">
+                                        <td class="td td-sm">
                                             <div class="font-medium">
                                                 {{ $nomor->label }}
                                             </div>
@@ -350,12 +349,12 @@
                                         </td>
 
                                         @foreach ($level as $l)
-                                            <td class="td !text-[9px] !px-1 !py-2 text-center">
+                                            <td class="td text-center td-sm">
                                                 <input
                                                     type="radio"
                                                     name="akses[{{ $nomor->id }}]"
                                                     value="{{ $l }}"
-                                                    class="accent-teal-700 w-3 h-3"
+                                                    class="accent-brand-700 w-3 h-3"
                                                     {{ $aksesSaatIni === $l ? 'checked' : '' }}
                                                 >
                                             </td>
@@ -378,14 +377,14 @@
                     <button
                         type="button"
                         @click="open = false"
-                        class="btn btn-outline !text-[10px] !px-3 !py-1.5"
+                        class="btn btn-outline btn-sm"
                     >
                         Batal
                     </button>
 
                     <button
                         type="submit"
-                        class="btn btn-primary !text-[10px] !px-3 !py-1.5"
+                        class="btn btn-primary btn-sm"
                     >
                         {{ $editMode ? 'Simpan perubahan' : 'Simpan' }}
                     </button>

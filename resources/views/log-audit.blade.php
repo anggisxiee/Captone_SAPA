@@ -17,8 +17,8 @@
 <div x-data='{ sel: @json($log[0]) }' class="flex gap-4">
     <div class="flex-1 min-w-0">
         <div class="grid grid-cols-2 gap-4 mb-4">
-            <div class="card"><div class="text-xs text-slate-500">Log hari ini</div><div class="text-2xl font-semibold">148</div><div class="text-xs text-slate-400">+18% dari kemarin</div></div>
-            <div class="card"><div class="text-xs text-slate-500">Aksi pengguna</div><div class="text-2xl font-semibold">82</div><div class="text-xs text-slate-400">Perubahan manual</div></div>
+            <div class="card-lime"><div class="text-xs font-medium text-ink/70">Log hari ini</div><div class="text-3xl font-bold tracking-tight mt-1.5">148</div><div class="text-xs font-medium text-ink/70 mt-1">+18% dari kemarin</div></div>
+            <div class="card-lime"><div class="text-xs font-medium text-ink/70">Aksi pengguna</div><div class="text-3xl font-bold tracking-tight mt-1.5">82</div><div class="text-xs font-medium text-ink/70 mt-1">Perubahan manual</div></div>
         </div>
         <div class="flex gap-2 mb-3">
             <input class="field" placeholder="Cari target atau ringkasan">
@@ -51,8 +51,8 @@
         </div>
         <div class="font-semibold text-xs">Perubahan</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-red-50 text-red-600 p-2"><div class="text-[11px]">Sebelum</div><b x-text="sel.sebelum"></b></div>
-            <div class="rounded-lg bg-emerald-50 text-emerald-700 p-2"><div class="text-[11px]">Sesudah</div><b x-text="sel.sesudah"></b></div>
+            <div class="rounded-xl bg-red-50 text-red-600 p-2"><div class="text-xs">Sebelum</div><b x-text="sel.sebelum"></b></div>
+            <div class="rounded-xl bg-brand-100 text-brand-800 p-2"><div class="text-xs">Sesudah</div><b x-text="sel.sesudah"></b></div>
         </div>
         <div class="font-semibold text-xs">Alasan perubahan</div>
         <p class="text-xs text-slate-600" x-text="sel.alasan"></p>

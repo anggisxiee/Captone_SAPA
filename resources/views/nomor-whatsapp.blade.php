@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 @section('title', 'Nomor WhatsApp')
 @section('subtitle', 'Sesi tertaut, mode AI, dan batas pesan harian')
@@ -95,21 +94,21 @@ class="text-xs">
     {{-- Tombol tambah --}}
     <div class="flex justify-end -mt-12 mb-4">
         <button @click="tambah = true"
-            class="btn btn-primary !text-[11px] !px-3 !py-1.5">
+            class="btn btn-primary btn-sm">
             Tautkan nomor
         </button>
     </div>
 
     {{-- Pesan berhasil --}}
     @if (session('success'))
-        <div class="mb-3 rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-[11px] text-green-700">
+        <div class="mb-3 rounded-xl bg-brand-100 border border-brand-300 px-3 py-2 text-xs text-brand-800">
             {{ session('success') }}
         </div>
     @endif
 
     {{-- Pesan validasi --}}
     @if ($errors->any())
-        <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[11px] text-red-700">
+        <div class="mb-3 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
             @foreach ($errors->all() as $error)
                 <div>{{ $error }}</div>
             @endforeach
@@ -120,14 +119,14 @@ class="text-xs">
 
         {{-- Daftar nomor dari database --}}
         @forelse ($nomorWhatsapp as $item)
-            <div class="card !p-3">
+            <div class="card !p-4">
 
                 <div class="flex justify-between items-start">
                     <div>
                         <div class="font-semibold text-xs">
                             {{ $item->label }}
                         </div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">
+                        <div class="text-2xs text-slate-400 mt-0.5">
                             {{ $item->nomor }} · {{ $item->tujuan }}
                         </div>
                     </div>
@@ -143,12 +142,12 @@ class="text-xs">
                             default => 'b-red',
                         };
                     @endphp
-                    <span class="badge {{ $warnaSesi }} self-start !text-[9px] !px-2 !py-0.5">
+                    <span class="badge {{ $warnaSesi }} self-start">
                         {{ $labelSesi }}
                     </span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-x-8 gap-y-1.5 mt-3 text-[10px] w-full">
+                <div class="grid grid-cols-2 gap-x-8 gap-y-1.5 mt-3 text-2xs w-full">
                     <span class="text-slate-500">Mode AI</span>
                     <span class="font-medium text-right">{{ ['otomatis' => 'Otomatis', 'draf' => 'Saran (draf)', 'mati' => 'Mati'][$item->mode_ai] ?? $item->mode_ai }}</span>
 
@@ -169,14 +168,14 @@ class="text-xs">
                             <form action="{{ route('nomor-whatsapp.putuskan', $item->id) }}" method="POST"
                                 onsubmit="return confirm('Putuskan sesi WhatsApp nomor ini?')">
                                 @csrf
-                                <button type="submit" class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                                <button type="submit" class="btn btn-outline btn-xs">
                                     Putuskan
                                 </button>
                             </form>
                         @else
                             <button
                                 @click="mulaiTautan(@js(['id' => $item->id, 'nama' => $item->label, 'nomor' => $item->nomor]))"
-                                class="btn btn-primary !text-[10px] !px-2.5 !py-1">
+                                class="btn btn-primary btn-xs">
                                 {{ $item->status_sesi === 'Belum tertaut' ? 'Tautkan' : 'Tautkan ulang' }}
                             </button>
                         @endif
@@ -185,7 +184,7 @@ class="text-xs">
                     {{-- Kelola --}}
                     <button
                         @click="bukaEdit(@js(['id' => $item->id, 'nama' => $item->label, 'nomor' => $item->nomor, 'tujuan' => $item->tujuan, 'mode_ai' => $item->mode_ai]))"
-                        class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-outline btn-xs">
                         Kelola
                     </button>
 
@@ -196,7 +195,7 @@ class="text-xs">
                         @method('PATCH')
 
                         <button type="submit"
-                            class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                            class="btn btn-outline btn-xs">
                             {{ $item->status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan' }}
                         </button>
                     </form>
@@ -204,7 +203,7 @@ class="text-xs">
                     {{-- Hapus --}}
                     <button
                         @click="bukaHapus(@js(['id' => $item->id, 'nama' => $item->label]))"
-                        class="btn btn-danger !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-danger btn-xs">
                         Hapus
                     </button>
 
@@ -215,18 +214,18 @@ class="text-xs">
                 <div class="text-xs font-semibold text-slate-600">
                     Belum ada nomor WhatsApp
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1">
+                <p class="text-2xs text-slate-400 mt-1">
                     Klik tombol Tautkan nomor untuk menambahkan nomor WhatsApp.
                 </p>
             </div>
         @endforelse
 
         {{-- Kebijakan anti-ban --}}
-        <div class="card bg-slate-50 !p-3">
-            <div class="font-semibold text-xs mb-1">
+        <div class="card-dark !p-4">
+            <div class="font-semibold text-sm mb-1 text-brand-400">
                 Kebijakan anti-ban
             </div>
-            <p class="text-[10px] leading-relaxed text-slate-500">
+            <p class="text-xs leading-relaxed text-white/70">
                 Pesan keluar dibatasi per nomor dengan jeda acak 3–8 detik dan batas harian.
                 Jika kesehatan nomor turun di bawah 70, kecepatan kirim dikurangi otomatis.
                 Pengaturan lengkap ada di menu Pengaturan AI dan Antrean &amp; Risiko.
@@ -239,7 +238,7 @@ class="text-xs">
         class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4">
 
         <div @click.outside="tambah = false"
-            class="bg-white rounded-xl p-4 w-full max-w-sm">
+            class="bg-white rounded-2xl p-4 w-full max-w-sm">
 
             <h3 class="font-semibold text-sm mb-3">
                 Tambah nomor WhatsApp
@@ -250,28 +249,28 @@ class="text-xs">
 
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Nama nomor
                         </label>
                         <input type="text" name="nama" required
                             placeholder="Contoh: Admin Asentra"
-                            class="field w-full !text-xs">
+                            class="field w-full field-sm">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Nomor WhatsApp
                         </label>
                         <input type="text" name="nomor" required
                             placeholder="Contoh: 081234567890"
-                            class="field w-full !text-xs">
+                            class="field w-full field-sm">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Tujuan nomor
                         </label>
-                        <select name="tujuan" class="field w-full !text-xs">
+                        <select name="tujuan" class="field w-full field-sm">
                             <option value="Admin">Admin</option>
                             <option value="Sales">Sales</option>
                         </select>
@@ -280,11 +279,11 @@ class="text-xs">
 
                 <div class="flex justify-end gap-2 mt-4">
                     <button type="button" @click="tambah = false"
-                        class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-outline btn-xs">
                         Batal
                     </button>
                     <button type="submit"
-                        class="btn btn-primary !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-primary btn-xs">
                         Simpan
                     </button>
                 </div>
@@ -297,7 +296,7 @@ class="text-xs">
         class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4">
 
         <div @click.outside="edit = false"
-            class="bg-white rounded-xl p-4 w-full max-w-sm">
+            class="bg-white rounded-2xl p-4 w-full max-w-sm">
 
             <h3 class="font-semibold text-sm mb-3">
                 Kelola nomor WhatsApp
@@ -309,41 +308,41 @@ class="text-xs">
 
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Nama nomor
                         </label>
                         <input type="text" name="nama" x-model="form.nama"
-                            required class="field w-full !text-xs">
+                            required class="field w-full field-sm">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Nomor WhatsApp
                         </label>
                         <input type="text" name="nomor" x-model="form.nomor"
-                            required class="field w-full !text-xs">
+                            required class="field w-full field-sm">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Tujuan nomor
                         </label>
-                        <select name="tujuan" x-model="form.tujuan" class="field w-full !text-xs">
+                        <select name="tujuan" x-model="form.tujuan" class="field w-full field-sm">
                             <option value="Admin">Admin</option>
                             <option value="Sales">Sales</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-1">
+                        <label class="block text-2xs text-slate-500 mb-1">
                             Mode AI
                         </label>
-                        <select name="mode_ai" x-model="form.mode_ai" class="field w-full !text-xs">
+                        <select name="mode_ai" x-model="form.mode_ai" class="field w-full field-sm">
                             <option value="draf">Saran (draf): AI menyarankan, agen yang mengirim</option>
                             <option value="otomatis">Otomatis: AI membalas sendiri</option>
                             <option value="mati">Mati: AI tidak ikut menangani</option>
                         </select>
-                        <p class="text-[10px] text-slate-400 mt-1">
+                        <p class="text-2xs text-slate-400 mt-1">
                             Mode otomatis hanya membalas nomor pada daftar nomor uji di Pengaturan AI (bila diisi).
                         </p>
                     </div>
@@ -351,11 +350,11 @@ class="text-xs">
 
                 <div class="flex justify-end gap-2 mt-4">
                     <button type="button" @click="edit = false"
-                        class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-outline btn-xs">
                         Batal
                     </button>
                     <button type="submit"
-                        class="btn btn-primary !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-primary btn-xs">
                         Simpan perubahan
                     </button>
                 </div>
@@ -368,13 +367,13 @@ class="text-xs">
         class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4">
 
         <div @click.outside="hapus = false"
-            class="bg-white rounded-xl p-4 w-full max-w-sm">
+            class="bg-white rounded-2xl p-4 w-full max-w-sm">
 
             <h3 class="font-semibold text-sm">
                 Hapus nomor WhatsApp?
             </h3>
 
-            <p class="text-[11px] text-slate-500 mt-2">
+            <p class="text-xs text-slate-500 mt-2">
                 Nomor <span class="font-semibold text-slate-700" x-text="target?.nama"></span>
                 akan dihapus dari daftar.
             </p>
@@ -385,11 +384,11 @@ class="text-xs">
 
                 <div class="flex justify-end gap-2 mt-4">
                     <button type="button" @click="hapus = false"
-                        class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-outline btn-xs">
                         Batal
                     </button>
                     <button type="submit"
-                        class="btn btn-danger !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-danger btn-xs">
                         Ya, hapus
                     </button>
                 </div>
@@ -402,55 +401,55 @@ class="text-xs">
     <div x-show="qr.buka" x-cloak
         class="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 p-4">
 
-        <div class="bg-white rounded-xl p-5 w-full max-w-xl">
+        <div class="bg-white rounded-2xl p-5 w-full max-w-xl">
 
             <h3 class="font-semibold text-sm">Tautkan nomor WhatsApp</h3>
-            <p class="text-[10px] text-slate-500 mt-0.5">
+            <p class="text-2xs text-slate-500 mt-0.5">
                 Nomor target: <span x-text="qr.nama"></span> (<span x-text="qr.nomor"></span>)
             </p>
 
             <div class="grid grid-cols-[1fr_280px] gap-5 mt-4">
 
-                <ol class="space-y-2.5 text-[11px] text-slate-700">
-                    <li><span class="text-teal-700 font-semibold">1.</span> Buka WhatsApp di ponsel nomor tersebut.</li>
-                    <li><span class="text-teal-700 font-semibold">2.</span> Ketuk Menu atau Pengaturan, lalu pilih Perangkat tertaut.</li>
-                    <li><span class="text-teal-700 font-semibold">3.</span> Ketuk Tautkan perangkat.</li>
-                    <li><span class="text-teal-700 font-semibold">4.</span> Arahkan kamera ke kode QR di samping.</li>
+                <ol class="space-y-2.5 text-xs text-slate-700">
+                    <li><span class="text-brand-700 font-semibold">1.</span> Buka WhatsApp di ponsel nomor tersebut.</li>
+                    <li><span class="text-brand-700 font-semibold">2.</span> Ketuk Menu atau Pengaturan, lalu pilih Perangkat tertaut.</li>
+                    <li><span class="text-brand-700 font-semibold">3.</span> Ketuk Tautkan perangkat.</li>
+                    <li><span class="text-brand-700 font-semibold">4.</span> Arahkan kamera ke kode QR di samping.</li>
                 </ol>
 
                 <div>
                     <div class="w-[280px] h-[280px] bg-white border border-slate-200 relative">
                         <div x-html="qr.svg" :class="qr.kedaluwarsa ? 'opacity-20' : ''"></div>
-                        <div x-show="!qr.svg" class="absolute inset-0 flex items-center justify-center text-[10px] text-slate-400">
+                        <div x-show="!qr.svg" class="absolute inset-0 flex items-center justify-center text-2xs text-slate-400">
                             Membuat kode…
                         </div>
-                        <div x-show="qr.kedaluwarsa" class="absolute inset-0 flex items-center justify-center text-[11px] font-semibold text-amber-700">
+                        <div x-show="qr.kedaluwarsa" class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-amber-700">
                             QR kedaluwarsa
                         </div>
                     </div>
-                    <p class="text-[10px] text-center mt-1.5 text-amber-700" x-show="qr.svg && !qr.kedaluwarsa">
+                    <p class="text-2xs text-center mt-1.5 text-amber-700" x-show="qr.svg && !qr.kedaluwarsa">
                         Kode kedaluwarsa dalam <span x-text="qr.sisa"></span> detik
                     </p>
                 </div>
             </div>
 
-            <p class="text-[10px] text-red-600 mt-2" x-show="qr.galat" x-text="qr.galat"></p>
+            <p class="text-2xs text-red-600 mt-2" x-show="qr.galat" x-text="qr.galat"></p>
 
             <div class="flex justify-between items-center mt-4">
                 <button type="button" @click="mulaiTautan({ id: qr.id, nama: qr.nama, nomor: qr.nomor })"
-                    class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                    class="btn btn-outline btn-xs">
                     Buat ulang kode
                 </button>
 
                 <div class="flex gap-2">
                     @if (config('whatsapp.driver') === 'fake')
                         <button type="button" @click="simulasiPindai()" x-show="qr.svg && !qr.kedaluwarsa"
-                            class="btn btn-outline !text-[10px] !px-2.5 !py-1 border-dashed">
+                            class="btn btn-outline border-dashed btn-xs">
                             Simulasikan pindai (mode uji)
                         </button>
                     @endif
                     <button type="button" @click="tutupQr()"
-                        class="btn btn-outline !text-[10px] !px-2.5 !py-1">
+                        class="btn btn-outline btn-xs">
                         Batal
                     </button>
                 </div>
