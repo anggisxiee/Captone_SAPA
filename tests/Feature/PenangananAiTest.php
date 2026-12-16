@@ -116,7 +116,8 @@ class PenangananAiTest extends TestCase
 
         $this->assertSame('eskalasi', $this->proses($pesan));
 
-        $this->assertSame('Pertanyaan Anda kami teruskan ke admin.', PesanWhatsapp::where('jenis_pengirim', 'ai')->sole()->isi);
+        // keluhan: tetap diserahkan ke agen, tetapi dengan balasan yang empatik
+        $this->assertSame(\App\Services\Ai\MesinJawaban::PESAN_KELUHAN, PesanWhatsapp::where('jenis_pengirim', 'ai')->sole()->isi);
         $p = $pesan->percakapan->fresh();
         $this->assertSame('Ditangani Agen', $p->status);
         $this->assertNull($p->agen_id);

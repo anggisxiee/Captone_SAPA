@@ -41,6 +41,24 @@ final class KeputusanAi
         return $this->keputusan === self::ESKALASI;
     }
 
+    /** Keluhan: nada marah atau kata kunci keluhan. Tetap diteruskan ke manusia, tetapi dengan balasan yang empatik. */
+    public function keluhan(): bool
+    {
+        return $this->eskalasi()
+            && ($this->alasan === 'nada_marah'
+                || ($this->alasan === 'kata_kunci' && in_array($this->detail['kata_kunci'] ?? null, ['komplain', 'keluhan'], true)));
+    }
+
+    /** Teks yang dikirim ke pelanggan: jawaban, atau balasan eskalasi yang sesuai. */
+    public function pesanPelanggan(): string
+    {
+        if (!$this->eskalasi()) {
+            return (string) $this->jawaban;
+        }
+
+        return $this->keluhan() ? MesinJawaban::PESAN_KELUHAN : MesinJawaban::PESAN_ESKALASI;
+    }
+
     public function teksAlasan(): ?string
     {
         return $this->alasan ? (self::ALASAN[$this->alasan] ?? $this->alasan) : null;

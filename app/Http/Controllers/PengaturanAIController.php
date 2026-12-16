@@ -173,7 +173,7 @@ class PengaturanAIController extends Controller
             'ambang' => $k->ambang,
             'ambang_relevansi' => (float) config('ai.ambang_relevansi'),
             // Yang akan diterima pelanggan: jawaban, atau pesan eskalasi standar.
-            'pesan_pelanggan' => $k->eskalasi() ? MesinJawaban::PESAN_ESKALASI : $k->jawaban,
+            'pesan_pelanggan' => $k->pesanPelanggan(),
             // Pada eskalasi karena keyakinan, jawaban yang ditolak tetap ditampilkan untuk dinilai.
             'jawaban_ditolak' => $k->eskalasi() ? $k->jawaban : null,
             'token' => isset($d['token_masuk']) ? ($d['token_masuk'] + $d['token_keluar']) : null,

@@ -33,7 +33,7 @@ class AiJawab extends Command
             ['Galat penyedia', $d['galat'] ?? null],
         ], fn ($baris) => $baris[1] !== null));
 
-        $this->line($k->eskalasi() ? '<comment>Pesan ke pelanggan:</comment> ' . MesinJawaban::PESAN_ESKALASI : '<comment>Balasan:</comment>');
+        $this->line($k->eskalasi() ? '<comment>Pesan ke pelanggan:</comment> ' . $k->pesanPelanggan() : '<comment>Balasan:</comment>');
         $this->line($k->eskalasi() ? '' : (string) $k->jawaban);
         $this->line('');
 

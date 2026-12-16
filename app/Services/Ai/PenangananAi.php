@@ -69,7 +69,7 @@ class PenangananAi
 
         $keputusan = $this->mesin->putuskan($pesan->isi, $pengaturan);
         $jejak = ['untuk_pesan_id' => $pesan->id, 'mode_nomor' => $otomatis ? 'otomatis' : 'draf'] + $keputusan->keJejak();
-        $teks = $keputusan->eskalasi() ? MesinJawaban::PESAN_ESKALASI : (string) $keputusan->jawaban;
+        $teks = $keputusan->pesanPelanggan();
 
         if (!$otomatis) {
             PesanWhatsapp::create([

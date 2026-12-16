@@ -136,7 +136,7 @@ Halaman **Pengaturan AI** memuat konsol "Uji Keputusan" yang memakai mesin yang 
 disimpan (ditolak bila penyedia menolak), nilai kunci tidak pernah dicatat di log audit, mengganti alamat penyedia
 mewajibkan memasukkan ulang kunci, dan alamat internal atau `http` polos ditolak di luar pengembangan.
 
-Belum otomatis: mesin ini belum dipasang pada alur pesan masuk WhatsApp (tahap berikutnya).
+Mesin ini sudah dipasang pada alur pesan masuk WhatsApp lewat job `ProsesBalasanAi`, menurut mode AI tiap nomor (`draf` bawaan, `otomatis`, `mati`). Pesan yang hanya berisi sapaan atau terima kasih dibalas teks tetap tanpa AI, dan keluhan bernada marah diteruskan ke agen dengan balasan empatik.
 
 ### Kalibrasi mesin jawaban
 
