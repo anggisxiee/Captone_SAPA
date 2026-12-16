@@ -44,6 +44,8 @@ class NomorWhatsappController extends Controller
             'status' => 'Aktif',
         ]);
 
+        LogAudit::catat('Tambah nomor WhatsApp', "Nomor {$nomor->label} ({$nomor->nomor}) ditambahkan", 'nomor_whatsapp', null, $nomor->id, ['tujuan' => $nomor->tujuan]);
+
         return redirect()
             ->route('nomor-whatsapp')
             ->with('success', 'Nomor WhatsApp berhasil ditambahkan. Tautkan dengan memindai kode QR.')
@@ -88,11 +90,13 @@ class NomorWhatsappController extends Controller
     // Mengubah status nomor WhatsApp
     public function toggleStatus(NomorWhatsapp $nomorWhatsapp)
     {
+        $lama = $nomorWhatsapp->status;
+
         $nomorWhatsapp->update([
-            'status' => $nomorWhatsapp->status === 'Aktif'
-                ? 'Nonaktif'
-                : 'Aktif',
+            'status' => $lama === 'Aktif' ? 'Nonaktif' : 'Aktif',
         ]);
+
+        LogAudit::catat('Ubah status nomor', "Nomor {$nomorWhatsapp->label}: {$lama} → {$nomorWhatsapp->status}", 'nomor_whatsapp', null, $nomorWhatsapp->id, ['sebelum' => $lama, 'sesudah' => $nomorWhatsapp->status]);
 
         return redirect()
             ->route('nomor-whatsapp')
@@ -102,6 +106,8 @@ class NomorWhatsappController extends Controller
     // Menghapus nomor WhatsApp
     public function destroy(NomorWhatsapp $nomorWhatsapp)
     {
+        LogAudit::catat('Hapus nomor WhatsApp', "Nomor {$nomorWhatsapp->label} ({$nomorWhatsapp->nomor}) dihapus", 'nomor_whatsapp', null, $nomorWhatsapp->id);
+
         $nomorWhatsapp->delete();
 
         return redirect()

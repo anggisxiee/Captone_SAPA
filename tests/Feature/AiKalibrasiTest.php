@@ -18,7 +18,7 @@ class AiKalibrasiTest extends TestCase
 
         $this->assertGreaterThanOrEqual(45, count($soal));
         foreach ($soal as $s) {
-            $this->assertContains($s['harapan'], ['jawab', 'eskalasi']);
+            $this->assertContains($s['harapan'], ['jawab', 'eskalasi', 'basa_basi']);
             $this->assertNotSame('', trim($s['pesan']));
             $this->assertSame($s['harapan'] === 'jawab', isset($s['artikel']), $s['pesan']);
         }

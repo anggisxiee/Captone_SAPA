@@ -136,7 +136,7 @@ Halaman **Pengaturan AI** memuat konsol "Uji Keputusan" yang memakai mesin yang 
 disimpan (ditolak bila penyedia menolak), nilai kunci tidak pernah dicatat di log audit, mengganti alamat penyedia
 mewajibkan memasukkan ulang kunci, dan alamat internal atau `http` polos ditolak di luar pengembangan.
 
-Belum otomatis: mesin ini belum dipasang pada alur pesan masuk WhatsApp (tahap berikutnya).
+Mesin ini sudah dipasang pada alur pesan masuk WhatsApp lewat job `ProsesBalasanAi`, menurut mode AI tiap nomor (`draf` bawaan, `otomatis`, `mati`). Pesan yang hanya berisi sapaan atau terima kasih dibalas teks tetap tanpa AI, dan keluhan bernada marah diteruskan ke agen dengan balasan empatik.
 
 ### Kalibrasi mesin jawaban
 
@@ -166,7 +166,7 @@ Halaman Prospek menampilkan papan per tahap (diurutkan menurut skor), rincian sk
 - **BR05:** setiap tindak lanjut wajib bercatatan; perpindahan tahap tercatat sebagai aktivitas dan di Log Audit. Penanggung jawab diisi pengguna yang pertama menindaklanjuti.
 - **BR03:** Agen/CS hanya melihat prospek pada nomor yang ditugaskan dan hanya yang berhak "Balas chat"/"Kelola" yang boleh mengubah.
 - Kolom identitas lama di `prospek` (nama, nomor, jenjang, sumber, catatan) sudah dibuang; datanya kini di `kontak`, catatan lama dipindah menjadi aktivitas.
-- Belum: hitungan konversi harian saat prospek masuk tahap "daftar" menunggu metrik harian (Sprint 3).
+- Perpindahan ke tahap "daftar" dihitung sebagai konversi pada metrik harian (lihat Dasbor di bawah).
 
 ### Basis pengetahuan (FTS5)
 
@@ -174,6 +174,41 @@ Artikel dikelola di halaman **Basis Pengetahuan** (Supervisor dan Administrator;
 Pencarian memakai SQLite FTS5 dengan peringkat `bm25`; indeks dijaga sinkron oleh pemicu basis data. Skor 0 sampai 1
 pada "Uji pencarian" = 0,6 x cakupan istilah + 0,4 x bm25 relatif; artikel di bawah `AI_AMBANG_RELEVANSI` tidak dipakai AI.
 Tidak ada stemming bahasa Indonesia: gunakan kolom **label** untuk sinonim ("daftar" tidak menemukan "pendaftaran").
+
+### Mesin anti-ban (US12)
+
+Setiap pesan keluar (balasan AI, balasan agen, pesan baru) diperiksa `PenjagaPengiriman` sebelum dikirim oleh `KirimPesanKeluar`:
+
+1. **Guardrail isi:** isi yang sama ke 5+ penerima berbeda dalam 1 jam, tautan, huruf kapital berlebihan, atau tanda seru berlebihan menaikkan skor risiko; skor 70+ membuat pesan **Ditahan** dan insiden tercatat di Pusat Risiko. Pesan yang disetujui manusia (Ditahan → Kirim di Antrean & Risiko) tidak ditahan lagi.
+2. **Jam kirim** (Pengaturan AI, bawaan 07.00-21.00 WIB): di luar jam itu pesan **Ditunda** sampai jam mulai berikutnya.
+3. **Batas per menit, per jam, per hari** (Pengaturan AI; bawaan 8/120/500): bila terlampaui, pesan Ditunda sampai jendela waktunya terbuka, ditambah jeda acak 5-45 detik agar tidak keluar serentak.
+4. **Pemanasan nomor baru** (`config/antiban.php`): nomor berumur < 7 hari dibatasi 3/40/150, 7-13 hari 5/80/300, lalu batas penuh. **Nilai ini usulan tim, belum disetujui pihak bisnis.**
+
+Semua perubahan status tercatat di riwayat antrean. `ANTIBAN_AKTIF=false` mematikan mesin (dipakai di tes lama); jangan dimatikan di produksi.
+
+### Dasbor dan metrik harian (US13)
+
+Dasbor membaca tabel `metrik_harian` (per nomor per tanggal): pesan masuk/keluar, balasan AI vs agen, belum dibalas, rata-rata waktu balas pertama, prospek baru, dan konversi (prospek masuk tahap "daftar"). Hari ini dihitung ulang setiap dasbor dibuka; `metrik:hitung` (dijadwalkan tiap jam dan 00.10) mengisi hari-hari lalu. Agen/CS hanya melihat nomor yang ditugaskan (BR03).
+
+```bash
+php artisan metrik:hitung --hari=30   # hitung ulang 30 hari terakhir
+```
+
+### Log audit (US14) dan Tim & Akses (US15)
+
+Halaman **Log Audit** (Supervisor dan Administrator) menampilkan catatan nyata dengan filter pelaku, aksi, rentang waktu, pencarian, paginasi, panel detail, dan ekspor CSV (yang juga tercatat). Tidak ada rute ubah/hapus. Nama pelaku disimpan di detail sehingga tetap terbaca bila akunnya dihapus. Isi pesan pelanggan dan kata sandi tidak pernah masuk log.
+
+Perubahan Tim & Akses (tambah, ubah peran/status/hak akses, hapus) kini tercatat dengan nilai sebelum dan sesudah. Administrator aktif terakhir tidak bisa dinonaktifkan, diturunkan, atau dihapus, dan tidak ada yang bisa menonaktifkan atau menghapus akunnya sendiri.
+
+### Data demo
+
+```bash
+php artisan db:seed                                   # akun, nomor, artikel awal
+php artisan db:seed --class=ArtikelDemoSeeder          # 25 artikel contoh
+php artisan db:seed --class=DataDemoSprint3Seeder      # 30 hari percakapan, prospek, log audit, insiden (fiktif)
+```
+
+`DataDemoSprint3Seeder` memakai nomor 0812-0000-xxxx berlabel "Data demo" dan aman diulang (data demo lama dihapus dulu, data nyata tidak disentuh). Tidak membuat antrean `Kirim`/`Ditunda`, jadi tidak ada pesan nyata yang terkirim ke nomor fiktif. Daftar lengkap yang masih data sementara ada di [docs/Status-Sprint-3.md](docs/Status-Sprint-3.md).
 
 ## Hak akses
 
@@ -205,6 +240,9 @@ cd wa-gateway && npm test   # gateway Node (tanpa perlu Baileys terpasang)
 | `ArtikelPengetahuanTest` | Basis pengetahuan: hak akses, CRUD, pengindeksan FTS5, skor dan ambang |
 | `MesinJawabanTest` | Mesin jawaban: eskalasi, jawaban AI dengan sumber, mode aturan bawaan, nada marah |
 | `PengaturanAiTest` | Pengaturan AI: uji kunci, keamanan alamat dan log, batas BR13, konsol Uji Keputusan |
+| `AntiBanTest` | Jam kirim, batas per menit/jam/hari, pemanasan, guardrail, penjadwalan ulang (US12) |
+| `DasborMetrikTest` | Perhitungan metrik harian, idempotensi, dasbor nyata, filter, akses per nomor (US13) |
+| `LogAuditTest` | Log audit: filter, paginasi, ekspor, tak bisa diubah; Tim & Akses tercatat dan terlindungi (US14, US15) |
 | `HalamanTest` | Semua halaman terbuka sesuai role |
 | `SkemaSrsTest` | Tiap tabel dan kolom kamus data SRS ada, plus perilaku turunannya (PB-04) |
 | `MigrasiSkemaSrsTest` | Peningkatan dari skema lama dengan data nyata tidak menghilangkan data |
@@ -214,6 +252,7 @@ cd wa-gateway && npm test   # gateway Node (tanpa perlu Baileys terpasang)
 ```
 app/Services/WhatsApp/   gateway (fake, baileys), sesi nomor, pesan masuk, QR
 wa-gateway/              layanan Node.js + Baileys (proses terpisah)
+app/Services/Pengiriman/ mesin anti-ban    app/Services/Metrik/  metrik harian
 app/Jobs/                KirimPesanKeluar
 app/Http/Controllers/    controller web; Api/ untuk webhook
 routes/web.php           halaman    routes/api.php  webhook

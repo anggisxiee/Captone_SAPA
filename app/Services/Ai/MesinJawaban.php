@@ -26,6 +26,9 @@ use App\Services\Prospek\EkstraksiPesan;
 class MesinJawaban
 {
     public const PESAN_ESKALASI = 'Pertanyaan Anda kami teruskan ke admin.';
+    public const PESAN_KELUHAN = 'Mohon maaf atas ketidaknyamanan yang Anda alami. Keluhan Anda sudah kami teruskan ke admin dan akan ditindaklanjuti pada jam operasional.';
+    public const PESAN_SAPAAN = "Halo, terima kasih sudah menghubungi Bimbel Asentra. Ada yang bisa kami bantu?\n\nAnda bisa menanyakan biaya, jadwal, program, atau cara pendaftaran.";
+    public const PESAN_TERIMA_KASIH = 'Sama-sama! Kalau ada pertanyaan lain, silakan kirim kapan saja.';
 
     private const MAKS_PESAN = 1000;
     private const MAKS_ARTIKEL = 3;
@@ -65,8 +68,20 @@ class MesinJawaban
             }
         }
 
+        // 2b. sapaan atau terima kasih saja: dibalas dengan teks tetap (aturan, tanpa AI)
+        $basa = $this->analisis->basaBasi($pesan);
+        if ($basa !== null) {
+            $detail['basa'] = $basa;
+
+            return new KeputusanAi(
+                KeputusanAi::KIRIM, null,
+                $basa === 'sapaan' ? self::PESAN_SAPAAN : self::PESAN_TERIMA_KASIH,
+                [], 1.0, $ambang, 'aturan', $basa, $detail
+            );
+        }
+
         // 3. artikel relevan
-        $hasil = $this->pencarian->cari($pesan, 5);
+        $hasil =$this->pencarian->cari($pesan, 5);
         $relevan = array_slice($this->pencarian->relevan($hasil, $ambangRelevansi), 0, self::MAKS_ARTIKEL);
         $detail['artikel'] = array_map(fn ($h) => [
             'kode' => $h['artikel']->kode, 'judul' => $h['artikel']->judul,

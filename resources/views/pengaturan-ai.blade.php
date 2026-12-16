@@ -221,6 +221,22 @@
                 </div>
 
                 <div>
+                    <label class="label">Batas pesan per menit</label>
+                    <input type="number" name="batas_per_menit"
+                           class="field field-sm"
+                           min="1"
+                           value="{{ old('batas_per_menit', $pengaturanAI->batas_per_menit) }}">
+                </div>
+
+                <div>
+                    <label class="label">Batas pesan per jam</label>
+                    <input type="number" name="batas_per_jam"
+                           class="field field-sm"
+                           min="1"
+                           value="{{ old('batas_per_jam', $pengaturanAI->batas_per_jam) }}">
+                </div>
+
+                <div>
                     <label class="label">
                         Batas pesan per hari per nomor
                     </label>

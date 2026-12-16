@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AntreanPesan;
 use App\Models\InsidenRisiko;
+use App\Models\LogAudit;
 use App\Models\NomorWhatsapp;
 use App\Models\RiwayatAntrean;
 use Illuminate\Http\Request;
@@ -80,7 +81,8 @@ class AntreanRisikoController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $antrean = $dataAntrean->map(function ($pesan) {
+        // Tabel hanya memuat 100 antrean terbaru; statistik dan kesehatan nomor memakai semuanya.
+        $antrean = $dataAntrean->take(100)->map(function ($pesan) {
 
             $warna = match ($pesan->keputusan) {
                 'Kirim', 'Terkirim' => 'b-green',
@@ -215,6 +217,8 @@ class AntreanRisikoController extends Controller
                 $pesan->update([
                     'keputusan' => $statusBaru,
                 ]);
+
+                LogAudit::catat('Ubah status antrean', "Antrean #{$pesan->id}: {$statusSebelumnya} → {$statusBaru}", 'antrean_pesan', null, $pesan->id, ['sebelum' => $statusSebelumnya, 'sesudah' => $statusBaru]);
 
                 // Menyimpan riwayat perubahan status
                 RiwayatAntrean::create([

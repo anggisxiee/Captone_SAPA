@@ -32,7 +32,9 @@ class PengaturanAIController extends Controller
             'kata_kunci_eskalasi' => 'admin,komplain,refund,bicara manusia,biaya mahal',
             'jeda_min' => 3,
             'jeda_max' => 8,
-            'batas_pesan_harian' => 1500,
+            'batas_per_menit' => 8,
+            'batas_per_jam' => 120,
+            'batas_pesan_harian' => 500,
             'jam_mulai' => '07:00',
             'jam_selesai' => '21:00',
             'variasi_kalimat' => true,
@@ -69,7 +71,9 @@ class PengaturanAIController extends Controller
             'kata_kunci_eskalasi' => 'nullable|string',
             'jeda_min' => 'required|integer|min:1',
             'jeda_max' => 'required|integer|min:1|gte:jeda_min',
-            'batas_pesan_harian' => 'required|integer|min:1',
+            'batas_per_menit' => 'required|integer|min:1',
+            'batas_per_jam' => 'required|integer|min:1|gte:batas_per_menit',
+            'batas_pesan_harian' => 'required|integer|min:1|gte:batas_per_jam',
             'jam_mulai' => 'required|date_format:H:i',
             'jam_selesai' => 'required|date_format:H:i',
             'variasi_kalimat' => 'required|boolean',
@@ -86,7 +90,11 @@ class PengaturanAIController extends Controller
             'jeda_min.min' => 'Jeda minimum harus lebih dari 0 detik.',
             'jeda_max.min' => 'Jeda maksimum harus lebih dari 0 detik.',
             'jeda_max.gte' => 'Jeda maksimum tidak boleh lebih kecil dari jeda minimum.',
+            'batas_per_menit.min' => 'Batas pesan per menit harus lebih dari 0.',
+            'batas_per_jam.min' => 'Batas pesan per jam harus lebih dari 0.',
+            'batas_per_jam.gte' => 'Batas per jam tidak boleh lebih kecil dari batas per menit.',
             'batas_pesan_harian.min' => 'Batas pesan harian harus lebih dari 0.',
+            'batas_pesan_harian.gte' => 'Batas harian tidak boleh lebih kecil dari batas per jam.',
         ]);
 
         $pengaturan = $this->pengaturan();
@@ -173,7 +181,7 @@ class PengaturanAIController extends Controller
             'ambang' => $k->ambang,
             'ambang_relevansi' => (float) config('ai.ambang_relevansi'),
             // Yang akan diterima pelanggan: jawaban, atau pesan eskalasi standar.
-            'pesan_pelanggan' => $k->eskalasi() ? MesinJawaban::PESAN_ESKALASI : $k->jawaban,
+            'pesan_pelanggan' => $k->pesanPelanggan(),
             // Pada eskalasi karena keyakinan, jawaban yang ditolak tetap ditampilkan untuk dinilai.
             'jawaban_ditolak' => $k->eskalasi() ? $k->jawaban : null,
             'token' => isset($d['token_masuk']) ? ($d['token_masuk'] + $d['token_keluar']) : null,

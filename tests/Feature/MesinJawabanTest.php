@@ -365,4 +365,58 @@ class MesinJawabanTest extends TestCase
         $this->assertFalse($a->nadaMarah('Halo, selamat pagi!!!')['marah'], 'tanda seru saja tidak cukup');
         $this->assertSame(['kecewa', 'tanda seru berulang'], $a->nadaMarah('Kecewa!!!')['pemicu']);
     }
+
+    public function test_sapaan_saja_dibalas_tetap_tanpa_ai_dan_tanpa_eskalasi(): void
+    {
+        foreach (['halo', 'Halo!', 'Hai kak', 'Selamat pagi', "Assalamu'alaikum wr wb", 'permisi min', 'Halo bimbel asentra'] as $pesan) {
+            $k = $this->putuskan($pesan);
+
+            $this->assertSame(KeputusanAi::KIRIM, $k->keputusan, $pesan);
+            $this->assertSame(MesinJawaban::PESAN_SAPAAN, $k->jawaban, $pesan);
+            $this->assertSame('aturan', $k->mode, $pesan);
+            $this->assertSame('sapaan', $k->maksud, $pesan);
+        }
+    }
+
+    public function test_terima_kasih_saja_dibalas_tetap(): void
+    {
+        foreach (['terima kasih', 'Makasih kak', 'thanks', 'terima kasih banyak ya'] as $pesan) {
+            $k = $this->putuskan($pesan);
+
+            $this->assertSame(KeputusanAi::KIRIM, $k->keputusan, $pesan);
+            $this->assertSame(MesinJawaban::PESAN_TERIMA_KASIH, $k->jawaban, $pesan);
+        }
+    }
+
+    public function test_sapaan_yang_disertai_pertanyaan_atau_kata_kunci_tidak_dianggap_basa_basi(): void
+    {
+        $a = new AnalisisPesan();
+
+        $this->assertNull($a->basaBasi('Halo, berapa biaya SMP kelas 8?'));
+        $this->assertNull($a->basaBasi('Selamat pagi, saya mau daftar les matematika'));
+        $this->assertNull($a->basaBasi('Berapa biayanya'));
+        $this->assertNull($a->basaBasi('Terima kasih, tapi jadwalnya kapan?'));
+        $this->assertNull($a->basaBasi(''));
+
+        // kata kunci eskalasi tetap menang atas sapaan
+        $k = $this->putuskan('Halo admin');
+        $this->assertSame(KeputusanAi::ESKALASI, $k->keputusan);
+        $this->assertSame('kata_kunci', $k->alasan);
+    }
+
+    public function test_keluhan_marah_atau_komplain_tetap_dieskalasi_dengan_balasan_empatik(): void
+    {
+        foreach (['Saya mau komplain soal tutornya', 'Kalian penipu, anak saya tidak diajar'] as $pesan) {
+            $k = $this->putuskan($pesan);
+
+            $this->assertSame(KeputusanAi::ESKALASI, $k->keputusan, $pesan);
+            $this->assertTrue($k->keluhan(), $pesan);
+            $this->assertSame(MesinJawaban::PESAN_KELUHAN, $k->pesanPelanggan(), $pesan);
+        }
+
+        // eskalasi biasa tetap memakai balasan netral
+        $k = $this->putuskan('Ada les bahasa Mandarin?');
+        $this->assertFalse($k->keluhan());
+        $this->assertSame(MesinJawaban::PESAN_ESKALASI, $k->pesanPelanggan());
+    }
 }

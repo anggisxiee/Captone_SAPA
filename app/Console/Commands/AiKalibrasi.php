@@ -78,7 +78,16 @@ class AiKalibrasi extends Command
         $status = 'benar';
         $catatan = '';
 
-        if ($s['harapan'] === 'eskalasi') {
+        if ($s['harapan'] === 'basa_basi') {
+            // Sapaan/terima kasih: dibalas teks tetap oleh aturan, bukan eskalasi dan bukan dari artikel.
+            if (!$dijawab) {
+                $status = 'eskalasi_berlebih';
+                $catatan = $k->teksAlasan() ?? '';
+            } elseif (!in_array($k->maksud, ['sapaan', 'terima_kasih'], true)) {
+                $status = 'sumber_salah';
+                $catatan = 'bukan balasan basa-basi';
+            }
+        } elseif ($s['harapan'] === 'eskalasi') {
             if ($dijawab) {
                 $status = 'halusinasi';
                 $catatan = 'seharusnya eskalasi';

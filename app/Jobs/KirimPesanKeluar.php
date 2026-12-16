@@ -6,6 +6,8 @@ use App\Exceptions\GagalKirimPesanException;
 use App\Models\AntreanPesan;
 use App\Models\InsidenRisiko;
 use App\Models\RiwayatAntrean;
+use App\Services\Pengiriman\KeputusanKirim;
+use App\Services\Pengiriman\PenjagaPengiriman;
 use App\Services\WhatsApp\WhatsAppGateway;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
@@ -17,9 +19,10 @@ use Illuminate\Queue\SerializesModels;
 /**
  * Mengirim satu pesan dari antrean_pesan melalui gateway WhatsApp.
  *
- * Penilaian anti-ban (jeda acak, batas harian, jam kirim) dikerjakan
- * pada Sprint 3; saat ini setiap pesan berkeputusan "Kirim" langsung
- * dikirim, dan kegagalan dicoba ulang hingga maks_percobaan.
+ * Sebelum dikirim, pesan diperiksa mesin anti-ban (PenjagaPengiriman):
+ * ditahan bila isinya berpola spam, ditunda bila di luar jam kirim atau
+ * melewati batas per menit/jam/hari. Kegagalan kirim dicoba ulang hingga
+ * maks_percobaan.
  */
 class KirimPesanKeluar implements ShouldQueue, ShouldBeUniqueUntilProcessing
 {
@@ -36,12 +39,17 @@ class KirimPesanKeluar implements ShouldQueue, ShouldBeUniqueUntilProcessing
         return (string) $this->antreanPesanId;
     }
 
-    public function handle(WhatsAppGateway $gateway): void
+    public function handle(WhatsAppGateway $gateway, PenjagaPengiriman $penjaga): void
     {
         $antrean = AntreanPesan::with('nomorWhatsapp')->find($this->antreanPesanId);
 
-        // Hanya pesan yang masih menunggu dikirim.
-        if (!$antrean || $antrean->keputusan !== 'Kirim') {
+        // Hanya pesan yang masih menunggu dikirim. "Ditunda" ikut diproses
+        // bila jadwalnya sudah tiba (dibuka kembali oleh job tertunda).
+        if (!$antrean || !in_array($antrean->keputusan, ['Kirim', 'Ditunda'], true)) {
+            return;
+        }
+
+        if ($antrean->keputusan === 'Ditunda' && $antrean->jadwal_kirim?->isFuture()) {
             return;
         }
 
@@ -60,6 +68,14 @@ class KirimPesanKeluar implements ShouldQueue, ShouldBeUniqueUntilProcessing
             return;
         }
 
+        $periksa = $penjaga->periksa($antrean, $nomor);
+
+        if (!$periksa->boleh()) {
+            $this->terapkanPenundaan($antrean, $periksa);
+
+            return;
+        }
+
         try {
             $gateway->kirim($nomor, $antrean->penerima, $antrean->isi_pesan);
         } catch (GagalKirimPesanException $e) {
@@ -68,17 +84,52 @@ class KirimPesanKeluar implements ShouldQueue, ShouldBeUniqueUntilProcessing
             return;
         }
 
+        $sebelumnya = $antrean->keputusan;
+
         $antrean->update([
             'keputusan' => 'Terkirim',
             'percobaan' => $antrean->percobaan + 1,
             'terkirim_pada' => now(),
+            'skor_risiko' => $periksa->skorRisiko,
             'alasan_penahanan' => null,
         ]);
 
         $nomor->update(['terakhir_aktif_pada' => now()]);
         $antrean->pesanWhatsapp?->update(['status' => 'terkirim']);
 
-        $this->catatRiwayat($antrean, 'Kirim', 'Terkirim', 'Pesan terkirim melalui gateway.');
+        $this->catatRiwayat($antrean, $sebelumnya, 'Terkirim', 'Pesan terkirim melalui gateway.');
+    }
+
+    /**
+     * Anti-ban: menahan pesan untuk ditinjau, atau menundanya sampai batas terbuka.
+     */
+    private function terapkanPenundaan(AntreanPesan $antrean, KeputusanKirim $periksa): void
+    {
+        $sebelumnya = $antrean->keputusan;
+
+        $antrean->update([
+            'keputusan' => $periksa->keputusan,
+            'alasan_penahanan' => $periksa->alasan,
+            'skor_risiko' => $periksa->skorRisiko,
+            'jadwal_kirim' => $periksa->tundaHingga ?? $antrean->jadwal_kirim,
+        ]);
+
+        $this->catatRiwayat($antrean, $sebelumnya, $periksa->keputusan, $periksa->alasan ?? 'Ditunda oleh mesin anti-ban.');
+
+        if ($periksa->keputusan === KeputusanKirim::TAHAN) {
+            InsidenRisiko::create([
+                'nomor_whatsapp_id' => $antrean->nomor_whatsapp_id,
+                'jenis_insiden' => 'Pesan ditahan guardrail',
+                'tingkat_risiko' => 'Tinggi',
+                'deskripsi' => "Pesan ke {$antrean->penerima} ditahan untuk ditinjau (skor risiko {$periksa->skorRisiko}). {$periksa->alasan}",
+                'status' => 'Terbuka',
+                'terjadi_pada' => now(),
+            ]);
+        }
+
+        if ($periksa->keputusan === KeputusanKirim::TUNDA && $periksa->tundaHingga) {
+            self::dispatch($antrean->id)->delay($periksa->tundaHingga);
+        }
     }
 
     /**

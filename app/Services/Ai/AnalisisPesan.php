@@ -75,6 +75,49 @@ class AnalisisPesan
         return ['marah' => $skor >= self::AMBANG_MARAH, 'skor' => $skor, 'pemicu' => $pemicu];
     }
 
+    /** Kata inti sapaan; pesan harus memuat minimal satu. */
+    private const KATA_SAPAAN = [
+        'halo', 'hallo', 'hai', 'hi', 'hey', 'hei', 'hello', 'selamat', 'pagi', 'siang', 'sore', 'malam',
+        'assalamualaikum', 'assalamu', 'alaikum', 'permisi', 'salam', 'punten',
+    ];
+
+    /** Kata pendamping yang boleh menyertai sapaan tanpa mengubah maksudnya. */
+    private const KATA_PENDAMPING = [
+        'wr', 'wb', 'warahmatullahi', 'wabarakatuh', 'kak', 'kakak', 'min', 'pak', 'bu', 'ibu', 'bapak', 'mas',
+        'mbak', 'bimbel', 'asentra', 'sapa', 'semua', 'tim', 'ka', 'om', 'tante', 'ya', 'dong', 'nih', 'yah',
+    ];
+
+    private const KATA_TERIMA_KASIH = [
+        'terima', 'kasih', 'makasih', 'terimakasih', 'thanks', 'thank', 'you', 'thx', 'trims', 'banyak',
+        'sekali', 'ya', 'kak', 'kakak', 'min', 'pak', 'bu', 'ibu', 'bapak', 'mas', 'mbak', 'atas', 'informasinya',
+        'bantuannya', 'ok', 'oke', 'siap', 'baik', 'sip', 'ya',
+    ];
+
+    /**
+     * Pesan yang hanya berisi sapaan ("halo", "selamat pagi kak") atau ucapan terima kasih,
+     * tanpa pertanyaan. Mengembalikan 'sapaan', 'terima_kasih', atau null.
+     * Aturan ini murah dan pasti; pesan yang memuat hal lain tetap diproses seperti biasa.
+     */
+    public function basaBasi(string $pesan): ?string
+    {
+        $kata = preg_split('/[^\p{L}]+/u', mb_strtolower($pesan), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if ($kata === [] || count($kata) > 8) {
+            return null;
+        }
+
+        $sapaan = array_intersect($kata, self::KATA_SAPAAN);
+        if ($sapaan && !array_diff($kata, self::KATA_SAPAAN, self::KATA_PENDAMPING)) {
+            return 'sapaan';
+        }
+
+        $terima = array_intersect($kata, ['terima', 'kasih', 'makasih', 'terimakasih', 'thanks', 'thank', 'thx', 'trims']);
+        if ($terima && !array_diff($kata, self::KATA_TERIMA_KASIH)) {
+            return 'terima_kasih';
+        }
+
+        return null;
+    }
+
     /** Kata utuh (bukan potongan dari kata lain): "tipu" tidak cocok dengan "stipulasi". */
     private function memuat(string $teks, string $kata): bool
     {
