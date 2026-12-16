@@ -183,6 +183,9 @@ class KotakMasukController extends Controller
             ]);
         });
 
+        // Isi pesan tidak dicatat di log audit (data pelanggan); cukup siapa dan di mana.
+        LogAudit::catat('Balasan agen', "Percakapan #{$percakapan->id}: agen membalas", 'percakapan', null, $percakapan->id);
+
         KirimPesanKeluar::dispatch($antrean->id);
     }
 

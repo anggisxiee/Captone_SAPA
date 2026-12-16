@@ -15,7 +15,9 @@ use App\Http\Controllers\AntreanRisikoController;
 use App\Http\Controllers\InsidenRisikoController;
 use App\Http\Controllers\RiwayatAntreanController;
 use App\Http\Controllers\ProspekController;
+use App\Http\Controllers\DasborController;
 use App\Http\Controllers\KontakController;
+use App\Http\Controllers\LogAuditController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,7 +53,7 @@ Route::middleware(DemoAuth::class)->group(function () {
     | Dashboard dan Halaman Umum
     */
 
-    Route::view('/dasbor', 'dasbor')->name('dasbor');
+    Route::get('/dasbor', [DasborController::class, 'index'])->name('dasbor');
 
     /*
     | Prospek
@@ -240,8 +242,11 @@ Route::middleware(DemoAuth::class)->group(function () {
         | Log Audit
         */
 
-        Route::view('/log-audit', 'log-audit')
+        Route::get('/log-audit', [LogAuditController::class, 'index'])
             ->name('log-audit');
+
+        Route::get('/log-audit/ekspor', [LogAuditController::class, 'ekspor'])
+            ->name('log-audit.ekspor');
 
     });
 

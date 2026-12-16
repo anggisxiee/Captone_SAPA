@@ -39,7 +39,7 @@ class PengaturanAiTest extends TestCase
         return $o + [
             'penyedia' => 'OpenAI-compatible', 'model' => 'gpt-4o-mini', 'api_key' => '', 'base_url' => 'https://ai.sumopod.com/v1',
             'instruksi_persona' => 'Ramah.', 'ambang_keyakinan' => '0.62', 'eskalasi_pelanggan_marah' => '1',
-            'kata_kunci_eskalasi' => 'admin,refund', 'jeda_min' => '3', 'jeda_max' => '8', 'batas_pesan_harian' => '1500',
+            'kata_kunci_eskalasi' => 'admin,refund', 'jeda_min' => '3', 'jeda_max' => '8', 'batas_per_menit' => '8', 'batas_per_jam' => '120', 'batas_pesan_harian' => '500',
             'jam_mulai' => '07:00', 'jam_selesai' => '21:00', 'variasi_kalimat' => '1',
         ];
     }

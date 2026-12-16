@@ -36,6 +36,8 @@
         <env name="AI_DRIVER" value="fake"/>
         <env name="AI_API_KEY" value=""/>
         <env name="AI_PROSES_PESAN_MASUK" value="false"/>
+        <!-- Tes lama mengirim pada jam berapa pun; tes anti-ban menyalakannya sendiri. -->
+        <env name="ANTIBAN_AKTIF" value="false"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>

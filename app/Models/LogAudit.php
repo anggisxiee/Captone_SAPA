@@ -44,13 +44,19 @@ class LogAudit extends Model
         ?int $entitasId = null,
         array $detail = []
     ): self {
+        $userId = $userId ?? auth()->id();
+
+        // Nama pelaku disimpan di detail: bila akunnya kelak dihapus, log tetap
+        // menunjukkan siapa pelakunya (user_id menjadi null).
+        $pelaku = $userId === null ? null : (auth()->id() === $userId ? auth()->user()?->name : User::find($userId)?->name);
+
         $detail = array_filter(
-            ['keterangan' => $keterangan] + $detail,
+            ['keterangan' => $keterangan, 'pelaku_nama' => $pelaku] + $detail,
             fn ($nilai) => $nilai !== null && $nilai !== ''
         );
 
         return static::create([
-            'user_id' => $userId ?? auth()->id(),
+            'user_id' => $userId,
             'aksi' => $aksi,
             'entitas' => $entitas,
             'entitas_id' => $entitasId,

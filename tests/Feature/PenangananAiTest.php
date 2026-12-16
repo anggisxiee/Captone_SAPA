@@ -309,7 +309,7 @@ class PenangananAiTest extends TestCase
         $admin = User::factory()->create(['role' => 'Administrator', 'status' => 'Aktif']);
         $data = [
             'penyedia' => 'x', 'model' => 'm', 'ambang_keyakinan' => 0.6, 'eskalasi_pelanggan_marah' => 1,
-            'jeda_min' => 1, 'jeda_max' => 2, 'batas_pesan_harian' => 10, 'jam_mulai' => '07:00', 'jam_selesai' => '21:00', 'variasi_kalimat' => 1,
+            'jeda_min' => 1, 'jeda_max' => 2, 'batas_per_menit' => 2, 'batas_per_jam' => 5, 'batas_pesan_harian' => 10, 'jam_mulai' => '07:00', 'jam_selesai' => '21:00', 'variasi_kalimat' => 1,
         ];
 
         $this->actingAs($admin)->put('/pengaturan-ai', $data + ['nomor_uji' => '0857 1111 0001, +62 812-3456-7890'])->assertSessionHasNoErrors();

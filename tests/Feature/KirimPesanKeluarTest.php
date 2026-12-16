@@ -79,7 +79,7 @@ class KirimPesanKeluarTest extends TestCase
         Bus::fake();
         $a = $this->antrean('Tes [gagal]');
 
-        (new KirimPesanKeluar($a->id))->handle(app(\App\Services\WhatsApp\WhatsAppGateway::class));
+        (new KirimPesanKeluar($a->id))->handle(app(\App\Services\WhatsApp\WhatsAppGateway::class), app(\App\Services\Pengiriman\PenjagaPengiriman::class));
 
         $a->refresh();
         $this->assertSame('Kirim', $a->keputusan);
