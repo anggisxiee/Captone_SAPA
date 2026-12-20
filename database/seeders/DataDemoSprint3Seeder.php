@@ -49,70 +49,70 @@ class DataDemoSprint3Seeder extends Seeder
                 ['ai', 'Halo Ayah/Bunda, program SMP kelas 7-9 berlangsung dua kali seminggu. Biayanya Rp450.000 per bulan untuk satu mata pelajaran, dan tersedia kelas percobaan gratis satu pertemuan. Apakah ingin dijadwalkan trial?'],
                 ['pelanggan', 'Boleh, kapan trial terdekat?'],
                 ['agen', 'Trial terdekat hari Kamis pukul 16.00 WIB, Bu. Kami catat atas nama putra/putri Ibu ya. Mohon konfirmasi kehadirannya sehari sebelumnya.'],
-            ]],
+            ], 'Program SMP kelas 7 dan 9'],
             [12, 'Intensif UTBK-SNBT', 'SMA', '12', 'UTBK', [
                 ['pelanggan', 'Halo, info program persiapan UTBK SNBT dong, biayanya berapa ya?'],
                 ['ai', 'Program kelas 12 menyiapkan siswa untuk UTBK-SNBT: penalaran umum, literasi, dan matematika, lengkap dengan tryout berkala. Paket lengkapnya Rp1.200.000 per bulan.'],
                 ['pelanggan', 'Kalau mau daftar caranya bagaimana?'],
                 ['ai', 'Pendaftaran bisa langsung lewat WhatsApp ini. Siapkan nama siswa, jenjang, dan program yang dipilih, lalu admin akan memandu pembayaran biaya pendaftaran Rp100.000 (satu kali).'],
-            ]],
+            ], 'Program kelas 12 dan persiapan UTBK-SNBT'],
             [8, 'Calistung SD', 'SD', '2', 'Calistung', [
                 ['pelanggan', 'Anak saya kelas 2 SD, belum lancar membaca. Ada kelas calistung?'],
                 ['ai', 'Ada, Bu. Program SD kelas 1-3 fokus pada membaca, menulis, berhitung, dan kebiasaan belajar. Biaya Rp300.000 per bulan. Mau dijadwalkan trial gratis?'],
-            ]],
+            ], 'Program SD kelas 1-3 (calistung dan dasar)'],
             [7, 'Bahasa Inggris / TOEFL', 'SMA', '11', 'Bahasa Inggris', [
                 ['pelanggan', 'Untuk persiapan TOEFL ada kelasnya? Saya kelas 11.'],
                 ['ai', 'Ada. Program bahasa Inggris mencakup grammar, speaking, dan persiapan TOEFL, terbuka untuk SMP hingga SMA. Biayanya Rp500.000 per bulan.'],
                 ['pelanggan', 'Jadwalnya hari apa saja?'],
                 ['agen', 'Kelas TOEFL ada Senin dan Rabu pukul 18.30 WIB. Kalau cocok, bisa ikut trial dulu Senin depan.'],
-            ]],
+            ], 'Program bahasa Inggris dan persiapan TOEFL'],
             [6, 'Privat di rumah', 'SMP', '9', 'IPA', [
                 ['pelanggan', 'Apakah bisa les privat di rumah untuk kelas 9? Daerah Cimahi.'],
                 ['ai', 'Bisa, kelas privat tersedia untuk semua jenjang, tatap muka di rumah siswa (area terjangkau) atau online. Biaya Rp180.000 per pertemuan 90 menit untuk SD-SMP.'],
                 ['pelanggan', 'Area Cimahi termasuk? Soalnya agak jauh.'],
                 ['agen', 'Cimahi termasuk area layanan kami, Bu. Nanti kami cocokkan tutor terdekat dan jadwalnya.'],
-            ]],
+            ], 'Kelas privat di rumah atau online'],
             [6, null, null, null, null, [
                 ['pelanggan', 'Kantornya buka sampai jam berapa ya?'],
                 ['ai', 'Admin melayani Senin sampai Jumat pukul 09.00-20.00 WIB dan Sabtu pukul 09.00-15.00 WIB.'],
                 ['pelanggan', 'Oke terima kasih infonya'],
                 ['ai', 'Sama-sama! Kalau ada pertanyaan lain, silakan kirim kapan saja.'],
-            ]],
+            ], 'Jam operasional dan kantor admin'],
             [5, 'Kelas SMA 10-11', 'SMA', '10', 'Fisika', [
                 ['pelanggan', 'Anak saya kelas 10 kesulitan di fisika, ada kelas khusus fisika?'],
                 ['ai', 'Program SMA kelas 10 dan 11 mencakup matematika, fisika, kimia, biologi, dan bahasa Inggris. Biaya Rp550.000 per bulan untuk satu mata pelajaran.'],
-            ]],
+            ], 'Program SMA kelas 10 dan 11'],
             [5, null, null, null, null, [
                 ['pelanggan', 'Selamat pagi'],
                 ['ai', 'Halo, terima kasih sudah menghubungi Bimbel Asentra. Ada yang bisa kami bantu?\n\nAnda bisa menanyakan biaya, jadwal, program, atau cara pendaftaran.'],
-            ]],
+            ], null],
             [5, 'Reguler SMP kakak-adik', 'SMP', '7', 'Matematika', [
                 ['pelanggan', 'Kalau daftar dua anak sekaligus ada diskon?'],
                 ['ai', 'Ada. Siswa kedua dari keluarga yang sama mendapat potongan 10 persen dari biaya bulanan, selama kedua siswa aktif dan tidak dapat digabung dengan promo lain.'],
                 ['pelanggan', 'Wah bagus. Anak saya kelas 7 dan kelas 4.'],
                 ['agen', 'Baik Bu, kami siapkan penawarannya untuk kelas 7 dan kelas 4 ya. Boleh tahu mata pelajaran yang ingin diambil?'],
-            ]],
+            ], 'Skema diskon kakak-beradik'],
             [4, null, 'SMA', '11', null, [
                 ['pelanggan', 'Biaya pendaftaran dan buku berapa?'],
                 ['ai', 'Biaya pendaftaran Rp100.000 (satu kali). Modul belajar tersedia per semester seharga Rp75.000.'],
-            ]],
+            ], 'Biaya pendaftaran dan buku'],
             [3, null, 'SMP', '8', null, [
                 ['pelanggan', 'Tutor anak saya sudah dua kali tidak datang tanpa kabar. Ini bagaimana sih, kecewa sekali.'],
                 ['ai', 'Mohon maaf atas ketidaknyamanannya. Keluhan Ayah/Bunda sudah kami teruskan ke admin dan akan ditanggapi paling lambat 1 hari kerja.'],
                 ['agen', 'Mohon maaf sekali, Bu. Kami sudah cek jadwalnya: tutor berhalangan karena sakit dan pemberitahuannya terlambat. Kelas pengganti kami jadwalkan Sabtu ini tanpa biaya tambahan.'],
                 ['pelanggan', 'Baik, terima kasih sudah ditindaklanjuti.'],
-            ]],
+            ], 'Cara menyampaikan keluhan, kritik, dan saran'],
             [2, null, null, null, null, [
                 ['pelanggan', 'Saya mau bicara dengan admin soal pembayaran yang belum terkonfirmasi.'],
                 ['ai', 'Baik, percakapan ini kami teruskan ke admin. Mohon tunggu sebentar ya.'],
                 ['agen', 'Selamat siang Pak, mohon kirimkan bukti transfernya. Kami cek dan konfirmasi hari ini.'],
-            ]],
+            ], null],
             [2, 'Kelas online', 'SMA', '12', 'Matematika', [
                 ['pelanggan', 'Kami tinggal di luar kota, bisa ikut kelas online?'],
                 ['ai', 'Bisa. Siswa dapat mengikuti kelas reguler secara online melalui video konferensi dengan jadwal yang sama, dan rekaman materi tersedia untuk diulang.'],
                 ['pelanggan', 'Rekamannya bisa diakses berapa lama?'],
                 ['agen', 'Rekaman dapat diakses selama siswa aktif mengikuti program, Pak.'],
-            ]],
+            ], 'Kelas online dan rekaman materi'],
         ];
     }
 
@@ -230,7 +230,7 @@ class DataDemoSprint3Seeder extends Seeder
 
     private function buatPercakapan(NomorWhatsapp $nomor, string $telepon, string $nama, array $s, Carbon $mulai, int $umurHari, array $agen): void
     {
-        [, $program, $jenjang, $kelas, $mapel, $pesan] = $s;
+        [, $program, $jenjang, $kelas, $mapel, $pesan, $judulArtikel] = $s;
 
         $kontak = Kontak::create([
             'nama' => $nama, 'nomor_telepon' => $telepon, 'jenjang' => $jenjang, 'kelas' => $kelas, 'mapel' => $mapel,
@@ -260,6 +260,8 @@ class DataDemoSprint3Seeder extends Seeder
                 'meta_ai' => $pengirim === 'ai' ? [
                     'untuk_pesan_id' => $p->pesan()->where('arah', 'masuk')->max('id'), 'keputusan' => str_contains($isi, 'diteruskan ke admin') ? 'eskalasi' : 'kirim',
                     'mode' => 'ai', 'keyakinan' => round(mt_rand(66, 93) / 100, 2), 'ambang' => 0.62,
+                    'sumber' => ($judulArtikel && !str_contains($isi, 'diteruskan ke admin'))
+                        ? [['kode' => 'DEMO', 'judul' => $judulArtikel, 'skor' => round(mt_rand(62, 92) / 100, 2)]] : [],
                 ] : null,
             ]);
             $m->forceFill(['created_at' => $waktu, 'updated_at' => $waktu])->save();

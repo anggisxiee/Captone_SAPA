@@ -39,6 +39,7 @@
     if (in_array($role, ['Supervisor', 'Administrator'])) {
         $menu['pengaturan-ai'] = 'Pengaturan AI';
         $menu['antrean-risiko'] = 'Antrean & Risiko';
+        $menu['laporan'] = 'Laporan';
     }
 
     if ($role === 'Administrator') {
@@ -59,6 +60,7 @@
         'pengaturan-ai' => '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16v4M17 18h4"/>',
         'antrean-risiko' => '<path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 10v4.5"/><path d="M12 17.2v.01"/>',
         'tim-akses' => '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.3 3.1-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M17.5 14.5c2.4.2 3.7 1.7 4 4.5"/>',
+        'laporan' => '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
         'log-audit' => '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/>',
     ];
 @endphp
