@@ -246,6 +246,7 @@ cd wa-gateway && npm test   # gateway Node (tanpa perlu Baileys terpasang)
 | `KotakMasukTest` | Percakapan per hak akses, balas, ubah status (TC02, TC07) |
 | `WebhookWhatsappTest` | Pesan masuk, duplikat, token, sesi |
 | `KirimPesanKeluarTest` | Pengiriman, percobaan ulang, pusat risiko |
+| `AntreanStatusTest` | Ubah status antrean: pesan terkirim tidak bisa diubah atau terkirim ulang, pesan ditahan tetap bisa disetujui |
 | `NomorWhatsappSesiTest` | Penautan QR, kedaluwarsa, putus (TC11) |
 | `BaileysGatewayTest` | Driver `baileys` (gateway dipalsukan), event QR, gateway mati |
 | `AiClientTest` | Klien AI kompatibel OpenAI (penyedia dipalsukan), konfigurasi, perintah `ai:uji` |
