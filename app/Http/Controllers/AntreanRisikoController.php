@@ -201,10 +201,18 @@ class AntreanRisikoController extends Controller
             'keputusan' => 'required|in:Kirim,Ditunda,Ditahan,Gagal',
         ]);
 
-        DB::transaction(function () use ($request, $id) {
+        // Mengambil data pesan
+        $pesan = AntreanPesan::findOrFail($id);
 
-            // Mengambil data pesan
-            $pesan = AntreanPesan::findOrFail($id);
+        // Pesan yang sudah terkirim tidak boleh diubah. Mengubahnya ke "Kirim" atau
+        // "Ditunda" membuat antrean:proses mengirim pesan yang sama sekali lagi.
+        if ($pesan->keputusan === 'Terkirim') {
+            return redirect()
+                ->route('antrean-risiko')
+                ->with('error', 'Pesan yang sudah terkirim tidak dapat diubah statusnya.');
+        }
+
+        DB::transaction(function () use ($request, $pesan) {
 
             // Menyimpan status lama dan status baru
             $statusSebelumnya = $pesan->keputusan;

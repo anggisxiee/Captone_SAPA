@@ -135,6 +135,9 @@
                             </td>
 
                             <td class="td td-sm">
+                                @if ($item['keputusan'] === 'Terkirim')
+                                <span class="text-slate-500">Sudah terkirim</span>
+                                @else
                                 <form
                                     action="{{ route('antrean-risiko.status', $item['id']) }}"
                                     method="POST"
@@ -170,6 +173,7 @@
                                         Simpan
                                     </button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                     @empty
