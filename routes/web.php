@@ -17,6 +17,7 @@ use App\Http\Controllers\RiwayatAntreanController;
 use App\Http\Controllers\ProspekController;
 use App\Http\Controllers\DasborController;
 use App\Http\Controllers\KontakController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LogAuditController;
 
 /*
@@ -237,6 +238,13 @@ Route::middleware(DemoAuth::class)->group(function () {
             InsidenRisikoController::class,
             'destroy'
         ])->name('pusat-risiko.destroy');
+
+        /*
+        | Laporan (topik pertanyaan, hot keyword, demografi prospek, PDF)
+        */
+
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+        Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
 
         /*
         | Log Audit

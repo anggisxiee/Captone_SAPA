@@ -200,11 +200,23 @@ Halaman **Log Audit** (Supervisor dan Administrator) menampilkan catatan nyata d
 
 Perubahan Tim & Akses (tambah, ubah peran/status/hak akses, hapus) kini tercatat dengan nilai sebelum dan sesudah. Administrator aktif terakhir tidak bisa dinonaktifkan, diturunkan, atau dihapus, dan tidak ada yang bisa menonaktifkan atau menghapus akunnya sendiri.
 
+### Laporan dan unduh PDF (saran dosen)
+
+Halaman **Laporan** (Supervisor dan Administrator; menu "Laporan") merangkum, per periode (7/30/90 hari, semua) dan per nomor:
+
+- **Topik pertanyaan terbanyak:** pesan pelanggan dikelompokkan menurut maksudnya (biaya, pendaftaran, jadwal, program, fasilitas, keluhan, sapaan), dengan persentase dan perubahan terhadap periode sebelumnya.
+- **Hot keyword:** 15 kata paling sering muncul (kata umum dibuang, satu kata dihitung sekali per pesan), dengan tren.
+- **Pertanyaan yang paling sering diajukan** (isi sama dikelompokkan; nomor telepon dan email disamarkan) dan **artikel yang paling sering dikutip AI**.
+- **Demografi prospek:** jenjang, kelas, mata pelajaran, kota, sumber, sebaran skor, dan funnel tahap.
+
+Tombol **Unduh PDF** membuat laporan A4 yang sama (`barryvdh/laravel-dompdf`); setiap unduhan tercatat di Log Audit. Seluruhnya aturan sederhana tanpa AI. Kota dan sebagian data demografi hanya terisi bila kontaknya sudah diisi; sisanya tampil sebagai "Belum diketahui".
+
 ### Data demo
 
 ```bash
 php artisan db:seed                                   # akun, nomor, artikel awal
 php artisan db:seed --class=ArtikelDemoSeeder          # 25 artikel contoh
+php artisan db:seed --class=ArtikelDemoLanjutanSeeder  # +81 artikel contoh (program, jadwal, biaya, pendaftaran, fasilitas, kebijakan)
 php artisan db:seed --class=DataDemoSprint3Seeder      # 30 hari percakapan, prospek, log audit, insiden (fiktif)
 ```
 
@@ -243,6 +255,8 @@ cd wa-gateway && npm test   # gateway Node (tanpa perlu Baileys terpasang)
 | `AntiBanTest` | Jam kirim, batas per menit/jam/hari, pemanasan, guardrail, penjadwalan ulang (US12) |
 | `DasborMetrikTest` | Perhitungan metrik harian, idempotensi, dasbor nyata, filter, akses per nomor (US13) |
 | `LogAuditTest` | Log audit: filter, paginasi, ekspor, tak bisa diubah; Tim & Akses tercatat dan terlindungi (US14, US15) |
+| `ArtikelDemoSeederTest` | Seeder artikel demo: aman diulang, sesuai batas form, pertanyaan umum menemukan artikel yang tepat |
+| `LaporanTest` | Topik, hot keyword, pertanyaan teratas, demografi prospek, filter, akses, dan unduh PDF |
 | `HalamanTest` | Semua halaman terbuka sesuai role |
 | `SkemaSrsTest` | Tiap tabel dan kolom kamus data SRS ada, plus perilaku turunannya (PB-04) |
 | `MigrasiSkemaSrsTest` | Peningkatan dari skema lama dengan data nyata tidak menghilangkan data |
