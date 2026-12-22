@@ -56,6 +56,8 @@ class DatabaseSeeder extends Seeder
         $admisi = NomorWhatsapp::updateOrCreate(['nomor' => '6281200000001'], [
             'label' => 'Admisi Asentra',
             'tujuan' => 'Admin',
+            // Demo: AI langsung membalas sendiri begitu nomor tertaut (bawaan produksi tetap "draf").
+            'mode_ai' => 'otomatis',
             'status' => 'Aktif',
             'status_sesi' => $sesiAwal,
             'terakhir_aktif_pada' => $aktifAwal,
@@ -64,6 +66,8 @@ class DatabaseSeeder extends Seeder
         $sales = NomorWhatsapp::updateOrCreate(['nomor' => '6281200000002'], [
             'label' => 'Sales Asentra',
             'tujuan' => 'Sales',
+            // Demo: AI langsung membalas sendiri begitu nomor tertaut (bawaan produksi tetap "draf").
+            'mode_ai' => 'otomatis',
             'status' => 'Aktif',
             'status_sesi' => $sesiAwal,
             'terakhir_aktif_pada' => $aktifAwal,
