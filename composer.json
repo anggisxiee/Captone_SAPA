@@ -49,6 +49,7 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('wa-gateway/.env') || copy('wa-gateway/.env.example', 'wa-gateway/.env');\"",
+            "@php scripts/isi-token-gateway.php",
             "@php artisan key:generate",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --force",

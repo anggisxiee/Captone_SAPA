@@ -132,7 +132,9 @@ class KontakController extends Controller
     {
         $nilai = (string) $nilai;
 
-        return $nilai !== '' && str_contains('=+-@', $nilai[0]) ? "'" . $nilai : $nilai;
+        // Sama dengan ekspor Log Audit: tab dan carriage return di awal sel juga
+        // dapat membuat spreadsheet membaca isi sel sebagai rumus.
+        return preg_match('/^[=+\-@\t\r]/', $nilai) ? "'" . $nilai : $nilai;
     }
 
     private function kueri(Request $request): Builder

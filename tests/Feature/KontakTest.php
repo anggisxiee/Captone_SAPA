@@ -172,4 +172,15 @@ class KontakTest extends TestCase
         $this->assertStringNotContainsString('Pak Anwar', $csv);
         $this->assertStringContainsString('Nomor WhatsApp', $csv);
     }
+
+    public function test_ekspor_csv_menetralkan_tab_dan_carriage_return_di_awal_sel(): void
+    {
+        $this->kontak('6285711110001', ['nama' => "\t=1+1", 'jenjang' => 'SMP']);
+        $this->kontak('6285711110002', ['nama' => "\r=1+1", 'jenjang' => 'SMP']);
+
+        $csv = $this->actingAs($this->user())->get('/kontak/ekspor?jenjang=SMP')->assertOk()->streamedContent();
+
+        $this->assertStringContainsString("'\t=1+1", $csv);
+        $this->assertStringContainsString("'\r=1+1", $csv);
+    }
 }

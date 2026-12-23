@@ -25,15 +25,18 @@ menjalankan gateway dan memakai `pail` yang butuh ekstensi `pcntl` sehingga tida
 1. Masuk sebagai admin, buka **Nomor WhatsApp**, pilih "Admisi Asentra", klik **Tautkan**, lalu pindai kode QR
    dengan WhatsApp di ponsel (Setelan > Perangkat tertaut > Tautkan perangkat). Jalur ini memakai Baileys
    (tidak resmi), jadi sebaiknya pakai nomor uji, bukan nomor utama.
-2. Mode AI kedua nomor demo sudah **Otomatis**, jadi AI langsung membalas sendiri begitu nomor tertaut (bawaan
-   sistem di luar demo adalah "Saran/draf": AI hanya menyiapkan usulan balasan).
+2. Mode AI kedua nomor demo adalah **Saran/draf**: AI hanya menyiapkan usulan balasan. Untuk demo balasan
+   otomatis, ubah **Mode AI** nomor itu menjadi "Otomatis". Selama daftar "Nomor uji balasan otomatis" di
+   Pengaturan AI kosong, AI membalas semua kontak di nomor tersebut, jadi isi daftar itu bila memakai nomor pribadi.
 3. Dari ponsel lain, kirim pesan ke nomor tersebut, misalnya "Berapa biaya les matematika SMP kelas 8?", lalu
    buka **Kotak Masuk** untuk melihat percakapan dan jawaban AI. Pesan marah atau berkata "admin" akan diteruskan
    ke agen, dan kontak serta prospek terbentuk otomatis.
 
-Pengaturan rahasia: `WHATSAPP_WEBHOOK_TOKEN` di `.env` harus sama dengan `GATEWAY_TOKEN` di `wa-gateway/.env`
-(buat dengan `php -r "echo bin2hex(random_bytes(24));"`), dan penyedia AI diatur lewat `AI_DRIVER` dan
-`AI_API_KEY` (atau halaman Pengaturan AI). Tanpa kunci AI sistem memakai mode aturan (mengutip artikel).
+**Pengaturan rahasia.** Repositori tidak menyimpan kunci atau token apa pun. `composer setup-demo` membuat token
+gateway acak dan menuliskannya ke `WHATSAPP_WEBHOOK_TOKEN` di `.env` dan `GATEWAY_TOKEN` di `wa-gateway/.env`
+(`scripts/isi-token-gateway.php`; nilai yang sudah diisi tidak ditimpa). Kunci penyedia AI diisi lewat `AI_API_KEY`
+di `.env` atau halaman **Pengaturan AI** (tersimpan terenkripsi). Tanpa kunci AI sistem memakai mode aturan
+(mengutip artikel).
 
 Akun demo (kata sandi semua `password123`):
 
@@ -43,7 +46,7 @@ Akun demo (kata sandi semua `password123`):
 | `supervisor@asentra.sch.id` | Supervisor |
 | `dewi@asentra.sch.id` | Agen/CS (hanya nomor yang ditugaskan) |
 
-Tes otomatis: `php artisan test` (327 tes) dan `cd wa-gateway && npm test`.
+Tes otomatis: `php artisan test` (331 tes) dan `cd wa-gateway && npm test`.
 Mode tanpa WhatsApp untuk tes: set `WHATSAPP_DRIVER=fake` dan `AI_DRIVER=fake` (dipakai oleh tes otomatis).
 
 ## 2. Fitur yang sudah ada

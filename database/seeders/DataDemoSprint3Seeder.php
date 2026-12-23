@@ -38,7 +38,7 @@ class DataDemoSprint3Seeder extends Seeder
     private const DEPAN = ['Rina', 'Budi', 'Siti', 'Agus', 'Dewi', 'Hendra', 'Maya', 'Joko', 'Lestari', 'Andi', 'Wulan', 'Fajar', 'Nur', 'Bambang', 'Yuni', 'Eko', 'Sari', 'Dian', 'Rudi', 'Intan', 'Ahmad', 'Putri', 'Slamet', 'Ratna', 'Taufik', 'Ayu', 'Rahmat', 'Fitri', 'Hasan', 'Mega'];
     private const BELAKANG = ['Kusuma', 'Santoso', 'Wijaya', 'Rahayu', 'Pratama', 'Handayani', 'Setiawan', 'Lestari', 'Nugroho', 'Hidayat', 'Permata', 'Saputra', 'Utami', 'Firmansyah', 'Anggraini', 'Susanto', 'Wibowo', 'Maulana', 'Purnama', 'Kurniawan'];
     private const SAPAAN = ['Bu', 'Pak', 'Bunda', 'Ayah', 'Kak'];
-    private const KOTA = ['Bandung', 'Bandung', 'Bandung', 'Cimahi', 'Jakarta', 'Bekasi', 'Sumedang'];
+    private const KOTA = ['Sragen', 'Sragen', 'Gondang', 'Gondang', 'Sambungmacan', 'Masaran', 'Karanganyar'];
 
     /** [bobot, program, jenjang, kelas, mapel, pesan[], akhir] */
     private function skenario(): array
@@ -67,10 +67,10 @@ class DataDemoSprint3Seeder extends Seeder
                 ['agen', 'Kelas TOEFL ada Senin dan Rabu pukul 18.30 WIB. Kalau cocok, bisa ikut trial dulu Senin depan.'],
             ], 'Program bahasa Inggris dan persiapan TOEFL'],
             [6, 'Privat di rumah', 'SMP', '9', 'IPA', [
-                ['pelanggan', 'Apakah bisa les privat di rumah untuk kelas 9? Daerah Cimahi.'],
+                ['pelanggan', 'Apakah bisa les privat di rumah untuk kelas 9? Daerah Sambungmacan.'],
                 ['ai', 'Bisa, kelas privat tersedia untuk semua jenjang, tatap muka di rumah siswa (area terjangkau) atau online. Biaya Rp180.000 per pertemuan 90 menit untuk SD-SMP.'],
-                ['pelanggan', 'Area Cimahi termasuk? Soalnya agak jauh.'],
-                ['agen', 'Cimahi termasuk area layanan kami, Bu. Nanti kami cocokkan tutor terdekat dan jadwalnya.'],
+                ['pelanggan', 'Area Sambungmacan termasuk? Soalnya agak jauh.'],
+                ['agen', 'Sambungmacan termasuk area layanan kami, Bu. Nanti kami cocokkan tutor terdekat dan jadwalnya.'],
             ], 'Kelas privat di rumah atau online'],
             [6, null, null, null, null, [
                 ['pelanggan', 'Kantornya buka sampai jam berapa ya?'],
